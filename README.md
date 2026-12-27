@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://gamal-sherif.github.io/native-lab/"><b>Try the live demo</b></a> &nbsp;·&nbsp;
   <a href="#quick-start"><b>Quick start</b></a> &nbsp;·&nbsp;
   <a href="docs/showcase.md"><b>Product tour</b></a> &nbsp;·&nbsp;
   <a href="docs/architecture.md">Architecture</a> &nbsp;·&nbsp;
