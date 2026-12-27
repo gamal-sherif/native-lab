@@ -1,0 +1,24 @@
+name: Suggest a lesson correction
+description: Flag an unclear explanation, an incorrect result, or a translation problem.
+title: "[Lesson] "
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson title and URL fragment
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Area
+      options: [Explanation, Exercise, Grading, Animation, "Arabic or RTL", Reference]
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should change?
+      description: Show the current behavior, your proposed correction, and a source or small example if available.
+    validations:
+      required: true

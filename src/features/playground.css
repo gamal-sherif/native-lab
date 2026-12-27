@@ -1,0 +1,361 @@
+.playgroundHero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(16px, 3vw, 32px);
+  background: linear-gradient(112deg, var(--panel), var(--bg));
+  border-left: 3px solid var(--accent);
+}
+.playgroundHero h2 {
+  font-size: clamp(22px, 3vw, 32px);
+  margin: 0.35rem 0;
+}
+.playgroundHero p {
+  max-width: 62ch;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.65;
+}
+.playgroundStats {
+  display: grid;
+  white-space: nowrap;
+  gap: 5px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.playgroundGrid {
+  display: grid;
+  grid-template-columns: minmax(195px, 250px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.filePanel {
+  position: sticky;
+  top: 76px;
+  min-width: 0;
+}
+.fileRow {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  gap: 2px;
+}
+.fileRow.active {
+  background: var(--hover);
+  border-color: var(--accent);
+}
+.fileRow button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  min-width: 0;
+  padding: 9px;
+  text-align: left;
+}
+.fileRow button:first-child {
+  flex: 1;
+}
+.fileRow button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--mono-font, monospace);
+  font-size: 0.79rem;
+  white-space: nowrap;
+}
+.fileRow button svg {
+  flex: none;
+}
+.fileRow button i {
+  font-style: normal;
+  font-weight: 700;
+}
+.fileActions .sub,
+.fileActions .primary {
+  justify-content: center;
+  min-height: 40px;
+  text-align: center;
+}
+.playgroundMain {
+  min-width: 0;
+}
+.typeReport strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.typeReport .flex {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.typeIssue {
+  display: grid !important;
+  gap: 6px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  justify-content: stretch !important;
+}
+.typeIssue code {
+  font-size: 0.82rem;
+}
+.previewImage {
+  display: grid;
+  place-items: center;
+  min-height: 64px;
+  background: var(--hover);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.gradeReport {
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg);
+}
+.gradeReport details {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px;
+}
+.gradeReport dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  margin: 10px 0 0;
+}
+.gradeReport dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.85rem;
+}
+.gradeReport dt {
+  color: var(--muted);
+}
+.labLevels {
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 10px;
+}
+.labLevels li {
+  padding: 6px;
+  line-height: 1.6;
+}
+@media (max-width: 780px) {
+  .playgroundGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filePanel {
+    position: static;
+  }
+  .playgroundHero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .playgroundStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    white-space: normal;
+  }
+  .fileActions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
+.executionGraph {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.executionGraph svg {
+  display: block;
+  height: auto;
+  border-radius: 14px;
+}
+.executionGraph small {
+  line-height: 1.4;
+}
+.replayBreakpoint {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  min-width: 28px;
+  margin-inline-end: 7px;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: inherit;
+  min-height: 24px;
+}
+.replayBreakpoint.marked {
+  color: white;
+  background: #b91c1c;
+  border-radius: 5px;
+}
+.executionPulse {
+  stroke-dasharray: 5 3;
+  animation: tracePulse 0.7s linear infinite;
+}
+@keyframes tracePulse {
+  to {
+    stroke-dashoffset: -8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .executionPulse {
+    animation: none;
+  }
+}
+.traceActual > .panel {
+  padding: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+.traceActual .replay {
+  overflow: auto;
+  white-space: pre;
+}
+.liveScenario {
+  border-inline-start: 3px solid var(--accent);
+  min-width: 0;
+  overflow: hidden;
+}
+.liveScenario h3 {
+  margin: 4px 0;
+  font-size: 1.02rem;
+}
+.liveScenario svg {
+  height: auto;
+  max-height: 180px;
+}
+.liveScenario small {
+  line-height: 1.55;
+}
+.scenarioButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.scenarioButtons button {
+  flex: 1;
+  min-width: 85px;
+  font-size: 0.85rem;
+}
+.scenarioChip {
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  font-size: 0.83rem;
+  background: var(--bg);
+  white-space: nowrap;
+}
+.scenarioChip.live {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.scenarioRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+.scenarioRow input {
+  min-width: 0;
+  flex: 1;
+}
+.scenarioRow button {
+  flex: none;
+  min-height: 36px;
+  padding: 0 11px;
+}
+.scenarioPhone {
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 18px 12px;
+  min-height: 95px;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+}
+.scenarioChain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.scenarioChain span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.scenarioMetrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
+  gap: 7px;
+}
+.scenarioMetrics > div {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 9px;
+  border-radius: 9px;
+  display: grid;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+.scenarioMetrics strong {
+  font-size: 1.3rem;
+}
+
+/* The code and the interactive result share the same desktop viewport. */
+.playgroundMain {
+  container-type: inline-size;
+}
+@container (min-width: 845px) {
+  .playgroundMain
+    .editor:has(.previewDevice):not(
+      :has(.inspecting, .previewDevice[style*="720px"])
+    ) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(390px, 44%);
+    grid-template-rows: auto minmax(300px, 1fr) auto auto auto;
+  }
+  .playgroundMain
+    .editor:has(.previewDevice):not(
+      :has(.inspecting, .previewDevice[style*="720px"])
+    )
+    > * {
+    min-width: 0;
+    grid-column: 1;
+  }
+  .playgroundMain
+    .editor:has(.previewDevice):not(
+      :has(.inspecting, .previewDevice[style*="720px"])
+    )
+    > .output {
+    grid-column: 2;
+    grid-row: 1/6;
+    max-height: 640px;
+    border-inline-start: 1px solid var(--border);
+    padding: 14px;
+  }
+  .playgroundMain
+    .editor:has(.previewDevice):not(
+      :has(.inspecting, .previewDevice[style*="720px"])
+    )
+    > .codeEditor
+    textarea {
+    height: 100%;
+    min-height: 365px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

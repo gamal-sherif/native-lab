@@ -1,0 +1,374 @@
+@import "./playground.css";
+.devLab {
+  min-width: 0;
+}
+.devHero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(130deg, var(--panel), var(--hover));
+}
+.devHero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  line-height: 1.15;
+}
+.devHero p,
+.devCard p,
+.devLab p {
+  line-height: 1.65;
+  margin: 0;
+}
+.devHero > svg {
+  color: var(--accent);
+  flex: none;
+}
+.devCards,
+.devMilestones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+}
+.devCard {
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-decoration: none;
+  min-height: 176px;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+.devCard:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.devCard h2,
+.devMilestones h3 {
+  margin: 0;
+}
+.devCardLink {
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+  font-weight: 600;
+}
+.devProjectMark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.devProjectMark > span,
+.devStep {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  color: var(--accent);
+  background: var(--bg);
+  font-size: 23px;
+  font-weight: 700;
+  flex: none;
+}
+.devStep {
+  height: 30px;
+  width: 30px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.devScore {
+  display: grid;
+  gap: 6px;
+  min-width: 120px;
+}
+.devScore strong {
+  font-size: 2.2rem;
+}
+.devScore progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.devGood {
+  color: #169b65;
+}
+.devWarn {
+  color: var(--danger, #d45b4d);
+}
+.devCheck {
+  padding: 9px 0;
+  display: grid;
+  gap: 5px;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.devLab pre {
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 300px;
+  border-radius: 10px;
+  background: var(--bg);
+  padding: 12px;
+  margin: 0;
+  font-size: 0.83rem;
+}
+.devLab label {
+  display: grid;
+  gap: 7px;
+  font-weight: 600;
+  min-width: 0;
+}
+.devLab input,
+.devLab select,
+.devLab textarea {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.devLab input,
+.devLab select {
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: inherit;
+}
+.devToolbar {
+  gap: 8px;
+}
+.devToolbar button {
+  min-height: 40px;
+}
+.devLab button:focus-visible,
+.devLab a:focus-visible,
+.devLab input:focus-visible,
+.devLab select:focus-visible,
+.devLab textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.devTabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.devTabs a {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.devTabs a[aria-current] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--hover);
+}
+.devSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.devTerminal {
+  background: #111827;
+  color: #e5e7eb;
+  border-radius: 12px;
+  padding: 14px;
+  min-height: 240px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.devTerminal pre {
+  background: transparent;
+  color: inherit;
+  max-height: 350px;
+  min-height: 180px;
+}
+.devTerminal input {
+  background: #172238;
+  color: #eef2ff;
+  border-color: #384660;
+  flex: 1;
+}
+.devTerminal form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.devTerminal code {
+  overflow-wrap: anywhere;
+}
+.devTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+.devTable th,
+.devTable td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.devOverflow {
+  overflow: auto;
+  max-width: 100%;
+}
+.devArchitecture svg {
+  width: 100%;
+  max-height: 300px;
+  height: auto;
+  display: block;
+  color: var(--accent);
+  overflow: visible;
+}
+.devArchitecture path {
+  stroke-dasharray: 7 5;
+  animation: devFlow 1.2s linear infinite;
+}
+@keyframes devFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@media (max-width: 800px) {
+  .devSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .devHero {
+    align-items: start;
+  }
+  .devScore {
+    min-width: 90px;
+  }
+  .devHero > svg {
+    width: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .devCard,
+  .devArchitecture path {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Keep in-page navigation independent of the full-width sidebar links. */
+.devLab nav.devTabs a {
+  width: auto;
+  margin: 0;
+  min-height: 42px;
+  padding-inline: 14px;
+  gap: 8px;
+}
+.devLab nav.devTabs a[aria-current="page"] {
+  background: var(--active);
+  font-weight: 650;
+}
+.devLab .devMilestones section[data-complete="true"] {
+  border-color: color-mix(in srgb, #21c68a 58%, var(--border));
+}
+.devLab .devMilestones section[data-complete="true"] .devStep {
+  background: color-mix(in srgb, #21c68a 12%, var(--bg));
+  color: var(--text);
+}
+.devLab .devGood {
+  color: #42dca2;
+}
+[data-theme="light"] .devLab .devGood {
+  color: #08734d;
+}
+.devLab .devSplit > * {
+  min-width: 0;
+}
+.devLab .devTerminal pre {
+  background: transparent;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.devLab .devTerminal form {
+  min-width: 0;
+}
+.devLab .devTerminal {
+  grid-template-columns: minmax(0, 1fr);
+}
+.devLab label.inline {
+  display: flex;
+  align-items: center;
+}
+.devLab .devSplit textarea {
+  padding: 14px;
+  line-height: 1.55;
+  resize: vertical;
+  background: var(--code);
+  color: #edeafa;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+}
+.devLab .devSplit table {
+  table-layout: fixed;
+}
+.devLab .devSplit .typeIssue {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  max-width: 100%;
+}
+@media (max-width: 600px) {
+  .devLab .devHero {
+    flex-wrap: wrap;
+  }
+  .devLab .devHero > svg {
+    display: none;
+  }
+  .devLab .devScore {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    width: 100%;
+    column-gap: 12px;
+  }
+  .devLab .devScore progress {
+    grid-column: 1/-1;
+  }
+  .devLab .devScore strong {
+    font-size: 1.35rem;
+  }
+  .devLab nav.devTabs a {
+    flex: 1 1 40%;
+    justify-content: center;
+    font-size: 0.85rem;
+    padding-inline: 8px;
+  }
+  .devLab .devToolbar button {
+    flex: 1 1 145px;
+    justify-content: center;
+  }
+  .devLab .devTerminal {
+    padding: 10px;
+  }
+  .devLab .devMilestones p {
+    font-size: 0.9rem;
+  }
+  .devLab .devMilestones {
+    gap: 8px;
+  }
+  .devLab .devMilestones .panel {
+    padding: 14px;
+  }
+  .devLab .devCheck {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,901 @@
+:root {
+  --bg: #0c101c;
+  --panel: #141a2a;
+  --side: #101524;
+  --hover: #202a41;
+  --border: #29334a;
+  --active: #272753;
+  --accent: #b4a6ff;
+  --fg: #f5f6ff;
+  --muted: #a4b0c9;
+  --field: #0f1524;
+  --rail: 228px;
+  --lift: 0 6px 20px #02031914;
+  --reading-size: 1rem;
+}
+:root[data-theme="light"] {
+  --bg: #f4f6fb;
+  --panel: white;
+  --side: #fff;
+  --hover: #f2f3fc;
+  --border: #dce1ec;
+  --active: #eeebff;
+  --accent: #5943bd;
+  --fg: #17213b;
+  --muted: #586681;
+  --field: #f8f9fe;
+  --lift: 0 4px 14px #24376308;
+}
+body .panel,
+body dialog {
+  border-radius: 18px;
+  box-shadow: var(--lift);
+  border-color: var(--border);
+}
+body .panel:not(.profileHero, .pathHero, .rm-header, .journey) {
+  background-color: var(--panel);
+}
+body .primary,
+body a.primary {
+  background: #694ee4;
+  color: #fff;
+  min-height: 42px;
+  font-weight: 620;
+  border-radius: 10px;
+  padding-inline: 17px;
+  border: 1px solid #ffffff1a;
+  box-shadow: 0 3px 7px #29199228;
+}
+body .primary:hover {
+  background: #5940ca;
+  filter: none;
+}
+body :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+body input:not([type="checkbox"], [type="radio"], [type="range"]),
+body select,
+body textarea {
+  border-color: var(--border);
+  border-radius: 10px;
+}
+body .sub {
+  border-radius: 10px;
+}
+.shell > aside {
+  padding-inline: 16px;
+  background: var(--side);
+}
+.shell .logo,
+.arrival .logo {
+  font: 720 22px var(--font-ui);
+  letter-spacing: -0.055em;
+  min-height: 72px;
+}
+.shell nav a,
+.shell .bottom button {
+  font: 510 14px/1.3 var(--font-ui);
+  min-height: 42px;
+  gap: 12px;
+  padding-inline: 12px;
+}
+.shell .navheading {
+  letter-spacing: 0.14em;
+  font-size: 10px;
+  padding: 24px 12px 8px;
+}
+.shell nav a.current {
+  font-weight: 650;
+}
+.shell .workspace > header {
+  height: 70px;
+  background: var(--side);
+  padding-inline: var(--page-pad-x);
+}
+.shell .search {
+  background: var(--field);
+  border-radius: 12px;
+  justify-content: flex-start;
+  max-width: 340px;
+}
+.shell .search kbd {
+  margin-left: auto;
+}
+.shell main:not(.expanded) {
+  max-width: 1580px;
+  margin-inline: auto;
+}
+.summit {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  display: block;
+}
+.onboardingScreen {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 45% 40%, #292659, transparent 68%), #0a0d1c;
+  padding: 28px;
+}
+.arrival {
+  width: min(100%, 1030px);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  overflow: hidden;
+  border: 1px solid #444966;
+  border-radius: 26px;
+  box-shadow: 0 36px 100px #0005;
+}
+.landscape {
+  min-height: 575px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 40px 44px;
+  color: #fff;
+}
+.landscape .logo {
+  padding: 0;
+  min-height: 46px;
+  color: #fff;
+}
+.landscape h1 {
+  font: 740 clamp(34px, 3.4vw, 52px)/1.05 var(--font-ui);
+  letter-spacing: -0.055em;
+  margin: 12px 0;
+  color: white;
+}
+.landscape small,
+.track,
+.journey .overviewHeroMeta {
+  font: 600 11px/1.4 var(--font-mono);
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+  color: #dbcffe;
+}
+.landscape p {
+  color: #e1e4ff;
+  max-width: 38ch;
+  line-height: 1.55;
+  font-size: 16px;
+}
+.landscape canvas,
+.journey canvas,
+.landscape:after,
+.journey:after {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  object-position: 75% center;
+}
+.landscape:after,
+.journey:after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(
+    #14143855,
+    transparent 36%,
+    #12163850 46%,
+    #11152fe8 71%,
+    #0e1229
+  );
+}
+.arrival .onboardingCard {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  background: var(--panel);
+  margin: 0;
+  border: none;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+  padding: clamp(28px, 4vw, 56px);
+  gap: 16px;
+}
+.arrival h2 {
+  font-size: clamp(24px, 2vw, 32px);
+  letter-spacing: -0.04em;
+}
+.arrival .eyebrow,
+.track {
+  color: var(--accent);
+}
+.arrival form p {
+  line-height: 1.6;
+  color: var(--muted);
+  font-size: 15px;
+}
+.arrival form label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+.arrival form input,
+.arrival button {
+  height: 48px;
+  width: 100%;
+}
+.privateCopy {
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.55;
+  margin-top: 8px;
+}
+.overviewDashboard .overviewWelcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  background: none;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.overviewWelcome h1 {
+  margin-top: 6px;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.courseMeter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+}
+.courseMeter .overviewRing {
+  height: 60px;
+  width: 60px;
+  background: conic-gradient(var(--accent) var(--value), var(--border) 0);
+  padding: 4px;
+}
+.courseMeter .overviewRing > div {
+  width: 52px;
+  height: 52px;
+  background: var(--bg);
+}
+.courseMeter .overviewRing strong {
+  font: 600 14px var(--font-ui);
+}
+.courseMeter small {
+  margin-top: 3px;
+  font-size: 12px;
+}
+.overviewDashboard .journey {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  min-height: 272px;
+  align-items: center;
+  overflow: hidden;
+  background: #171a41;
+  border: 1px solid #8b84f342;
+  border-radius: 20px;
+  color: white;
+}
+.journey canvas {
+  width: 65%;
+  left: auto;
+  object-position: 66% 53%;
+}
+.journey:after {
+  background: linear-gradient(
+    90deg,
+    #171a41 26%,
+    #171a41fa 35%,
+    #171a41b0 50%,
+    transparent 75%
+  );
+}
+.journeyCopy {
+  width: 62%;
+  padding: 34px 38px;
+  display: grid;
+  gap: 17px;
+}
+.journeyCopy h2 {
+  font-size: clamp(26px, 2.45vw, 40px);
+  line-height: 1.14;
+  letter-spacing: -0.04em;
+  color: white;
+}
+.journey .overviewHeroMeta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.journey .overviewHeroMeta a:hover,
+.journey .pathLink:hover {
+  text-decoration: underline;
+}
+.readingTime {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  color: #d9dcf6;
+  flex-wrap: wrap;
+}
+.readingTime .lucide {
+  width: 16px;
+}
+.journeyCopy a.primary {
+  color: #231e4b;
+  background: #c2b6ff;
+  min-width: 146px;
+  min-height: 45px;
+  justify-content: space-between;
+}
+.journeyCopy a.primary:hover {
+  background: #e1daff;
+}
+.journeyCopy .flex {
+  gap: 24px;
+  margin-top: 7px;
+}
+.pathLink {
+  font: 560 14px var(--font-ui);
+  color: white;
+}
+.overviewDashboard .overviewStats {
+  gap: 16px;
+}
+.overviewDashboard .overviewStat {
+  padding: 20px;
+  gap: 14px;
+}
+.overviewStat .overviewStatIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: var(--accent);
+  background: var(--active);
+  border: none;
+}
+.overviewStat:nth-child(2) .overviewStatIcon {
+  color: #2bb698;
+  background: #19b39820;
+}
+.overviewStat:nth-child(3) .overviewStatIcon {
+  color: #6098fa;
+  background: #5591ff20;
+}
+.overviewStat:nth-child(4) .overviewStatIcon {
+  color: #e39948;
+  background: #ffa83c20;
+}
+.overviewStatBody .progress {
+  margin-top: 4px;
+}
+.overviewDashboard .overviewPlaceCard {
+  border: 0;
+  background: var(--active);
+}
+.overviewDashboard :is(.todayItem, .overviewLinkCard, .overviewQuickCard) {
+  background: none;
+  padding: 14px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+.overviewDashboard
+  :is(.todayItem, .overviewLinkCard, .overviewQuickCard):hover {
+  background: var(--hover);
+}
+.overviewDashboard .overviewLinkGrid,
+.overviewDashboard .todayList {
+  gap: 0;
+}
+.settingsArt {
+  height: 130px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.settingsArt canvas {
+  object-position: center 60%;
+}
+.shell .studio > .flex:first-child {
+  padding: 4px 0;
+  gap: 16px;
+}
+.studio .lessonMetaRow {
+  gap: 6px;
+}
+.studio .lessonContentTabs {
+  position: sticky;
+  top: 6px;
+  z-index: 3;
+  background: var(--panel);
+  border-radius: 14px;
+  gap: 5px;
+  box-shadow: var(--lift);
+  padding: 6px;
+}
+.studio .lessonContentTabs button {
+  text-transform: none;
+  font-size: 13px;
+  letter-spacing: 0;
+  border: 1px solid transparent;
+  min-height: 39px;
+}
+.studio .lessonContentTabs button[aria-selected="true"] {
+  color: var(--accent);
+  background: var(--active);
+}
+.studio .authoredDemo {
+  border-color: var(--border);
+  padding: 20px;
+  box-shadow: var(--lift);
+}
+.studio .authoredDemoBadge {
+  border: none;
+  background: none;
+  padding: 0;
+  line-height: 1.45;
+  font-size: 12px;
+}
+.studio .authoredDemoHead h3,
+.studio .lessonLearn h2 {
+  font-size: 1.3rem;
+}
+.studio .authoredDemoHead p,
+.studio .lessonLearn p {
+  line-height: 1.7;
+}
+.studio .authoredDemo > div:not(.authoredDemoHead) {
+  padding: 14px;
+}
+.studio .split > .bench {
+  top: 6px;
+  max-height: calc(100dvh - 16px);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.shell .libraryToolbar {
+  gap: 14px;
+  padding: 20px;
+}
+.libraryPage .libraryToolbarTop input {
+  max-width: 460px;
+}
+.libraryPage .libraryCard {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 330px;
+}
+.shell .libraryGrid .libraryCard,
+.shell .stageCard {
+  transition:
+    box-shadow 0.18s,
+    border-color 0.18s;
+}
+.shell .libraryGrid .libraryCard:hover,
+.shell .stageCard:hover {
+  box-shadow: 0 8px 22px #24136c19;
+  border-color: var(--accent);
+}
+.shell .pathHero,
+.shell .profileHero,
+.shell .rm-header {
+  background: linear-gradient(120deg, var(--panel) 45%, var(--active));
+}
+.shell .pathHero h1 {
+  font-size: clamp(26px, 2.3vw, 34px);
+  letter-spacing: -0.045em;
+}
+.shell .pathHeroCopy p {
+  font-size: 15px;
+}
+.shell .stageCard {
+  padding: 16px;
+  gap: 13px;
+}
+.shell .stageCardThumb {
+  box-shadow: none;
+}
+.shell dialog {
+  padding: 0;
+  max-height: 90dvh;
+}
+.shell dialog::backdrop {
+  background: #05091bc4;
+  backdrop-filter: blur(5px);
+}
+body .progress {
+  background: var(--border);
+}
+body .progress > div,
+body .progress > span {
+  background: var(--accent);
+}
+@media (max-width: 1099px) {
+  .studio .split > .bench {
+    max-height: none;
+  }
+  .journeyCopy {
+    width: 73%;
+    padding: 25px;
+  }
+  .journey:after {
+    background: linear-gradient(90deg, #161938 33%, #161938b0 58%, transparent);
+  }
+}
+@media (max-width: 820px) {
+  .arrival {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+  .landscape {
+    min-height: 300px;
+    padding: 18px 24px 24px;
+    gap: 48px;
+  }
+  .landscape p {
+    font-size: 14px;
+  }
+  .arrival .onboardingCard {
+    padding: 26px;
+    gap: 12px;
+  }
+  .onboardingScreen {
+    padding: 14px;
+  }
+  .shell .workspace > header {
+    height: 58px;
+    gap: 10px;
+  }
+  .shell .workspace .search {
+    width: 38px;
+    justify-content: center;
+  }
+  .shell .workspace .search :is(span, kbd) {
+    display: none;
+  }
+  .overviewDashboard .overviewStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .overviewDashboard .overviewStat {
+    padding: 14px;
+  }
+}
+@media (max-width: 620px) {
+  .journey canvas {
+    width: 100%;
+    height: 210px;
+    object-position: 70% 50%;
+  }
+  .journey:after {
+    background: linear-gradient(transparent 12%, #171a4199 32%, #171a41 54%);
+  }
+  .journeyCopy {
+    width: 100%;
+    padding: 142px 20px 23px;
+    gap: 12px;
+  }
+  .journeyCopy .flex {
+    gap: 14px;
+  }
+  .journeyCopy a.primary {
+    min-width: 128px;
+  }
+  .overviewWelcome h1 {
+    font-size: 25px;
+  }
+  .courseMeter .overviewRing {
+    width: 40px;
+    height: 40px;
+  }
+  .courseMeter .overviewRing > div {
+    width: 32px;
+    height: 32px;
+  }
+  .courseMeter .overviewRing strong {
+    font-size: 11px;
+  }
+  .courseMeter {
+    gap: 9px;
+  }
+  .overviewDashboard .overviewStat {
+    gap: 8px;
+    padding: 12px;
+  }
+  .overviewStat .overviewStatIcon {
+    width: 31px;
+    height: 31px;
+    border-radius: 9px;
+  }
+  .overviewStatBody .overviewStatLabel {
+    font-size: 12px;
+  }
+  .studio .lessonContentTabs {
+    top: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .studio .lessonContentTabs button {
+    font-size: 12px;
+    gap: 4px;
+    padding: 4px;
+  }
+  .studio .lessonContentTabs svg {
+    display: none;
+  }
+  .shell .studio > .flex:first-child {
+    gap: 7px;
+  }
+  .shell .studio h1 {
+    font-size: 23px;
+  }
+  .studio .authoredDemo {
+    padding: 14px;
+  }
+  .shell .libraryToolbar {
+    padding: 14px;
+  }
+}
+.shell .logo span,
+.arrival .logo span {
+  font: 740 21px var(--font-ui) !important;
+  letter-spacing: -0.05em;
+}
+.diagramSubject,
+.motifArt {
+  filter: drop-shadow(0 5px 5px #04092660);
+}
+.libraryCard:hover .diagramSubject {
+  transform: translateY(-2px);
+}
+.diagramSubject {
+  transition: transform 0.22s ease;
+}
+:is(.scene, .authoredCoverArt, .lessonAnimationSvg, .architectureSvg) text {
+  font-variant-ligatures: none;
+  text-rendering: geometricPrecision;
+}
+.shell .rm-edges path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.shell .rm-edges path.is-complete {
+  stroke: #26c3a2;
+  stroke-width: 2.5;
+}
+.shell .rm-edges path.is-current {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+}
+.shell .rm-edges circle.is-current {
+  fill: var(--accent);
+  r: 4;
+}
+.shell .lessonMotionWrap {
+  border: 1px solid #354568;
+  background: #10182d;
+  border-radius: 18px;
+  color: #e4ebff;
+  --hover: #273354;
+  --panel: #1b2643;
+  --bg: #10182d;
+  --muted: #b1bfdb;
+  --active: #302961;
+}
+.motionWindow {
+  overflow: auto;
+  max-height: 70svh;
+  scrollbar-width: thin;
+}
+.lessonAnimation[data-zoom="true"] .lessonAnimationSvg {
+  width: 155%;
+  min-width: 900px;
+  max-width: none;
+}
+.lessonAnimation[data-active="false"] .lessonAnimationSvg * {
+  animation-play-state: paused !important;
+}
+.lessonAnimation[data-active="false"] .motionScene {
+  animation: none !important;
+  opacity: 1;
+}
+.lessonAnimation .lessonMotionControls,
+.lessonAnimation .lessonMotionTranscript,
+.lessonAnimation .lessonMotionCaption {
+  background: #10182d;
+  padding: 14px 18px;
+}
+.lessonMotionControls :is(button, select) {
+  color: #edf2ff;
+  background: #1b2745;
+  border: 1px solid #354568;
+}
+.lessonMotionControls button[aria-label$=" animation"]:nth-child(2) {
+  color: #161635;
+  background: #c4baff;
+}
+.lessonAnimation .lessonMotionDots button {
+  width: 21px;
+  height: 28px;
+  background: linear-gradient(#52648b, #52648b) center/100% 5px no-repeat;
+  border: 0;
+  border-radius: 2px;
+}
+.lessonAnimation .lessonMotionDots button.selected {
+  width: 32px;
+  background: linear-gradient(#a899ff, #a899ff) center/100% 6px no-repeat;
+}
+.lessonAnimation .lessonMotionCaption {
+  font-size: 15px;
+}
+.lessonAnimation .lessonMotionSteps {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.lessonAnimation .lessonMotionDots {
+  flex-wrap: wrap;
+}
+.stepRuler {
+  transition: width 0.32s ease;
+}
+.shell .illustrated {
+  background: linear-gradient(105deg, var(--panel) 32%, var(--active));
+  min-height: 116px;
+}
+.shell .illustrated .scene {
+  width: 230px;
+  max-width: 44%;
+}
+@media (max-width: 560px) {
+  .shell .illustrated .scene {
+    display: none;
+  }
+  .shell .illustrated {
+    min-height: 0;
+  }
+  .lessonAnimation .lessonMotionControls {
+    padding: 12px;
+  }
+  .lessonAnimation .lessonMotionDots {
+    gap: 3px;
+  }
+}
+.caseLab .answer {
+  white-space: normal;
+  justify-content: flex-start;
+  text-align: left;
+  line-height: 1.5;
+  padding: 12px 16px;
+  height: auto;
+}
+.caseLab svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.caseLab details {
+  margin: 10px 0;
+}
+.caseLab summary {
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caseDot {
+    transition: cx 0.42s ease;
+  }
+  .casePath {
+    transition: stroke-dashoffset 0.42s ease;
+  }
+}
+.examPrompt {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.libraryArt:empty {
+  aspect-ratio: 410/226;
+}
+.examBlueprintGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+}
+
+.shell .certName {
+  overflow-wrap: anywhere;
+}
+.shell .authoredGraph {
+  border-radius: 12px;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shell .authoredGraph circle {
+    animation: commitEnter 0.28s ease-out;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes commitEnter {
+    from {
+      opacity: 0.1;
+      transform: scale(0.68);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  .shell .rm-edges path.is-current {
+    animation: tracePath 1.1s ease-out;
+  }
+  @keyframes tracePath {
+    from {
+      stroke-dashoffset: 40;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diagramSubject {
+    transition: none !important;
+  }
+  .libraryCard:hover .diagramSubject {
+    transform: none;
+  }
+}
+
+.motionReadout {
+  display: none;
+}
+.motionExample,
+.motionReadout dd {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+@media (max-width: 740px) {
+  .lessonAnimation .motionReadout {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 7px 16px;
+    margin: 0;
+    background: #151f39;
+    border-top: 1px solid #374461;
+    padding: 12px 16px;
+    line-height: 1.4;
+  }
+  .motionReadout dt {
+    font-weight: 600;
+    color: #b6c9e6;
+    font-size: 13px;
+  }
+  .motionReadout dd {
+    margin: 0;
+    color: #eff2ff;
+    font-size: 14px;
+  }
+  .motionReadout dd:last-of-type {
+    color: #7be8c7;
+  }
+  .motionReadout code {
+    color: inherit;
+    background: transparent;
+    padding: 0;
+  }
+}
+
+.terminalChoice { gap: 6px; min-width: 0; }
+.terminalChoice small { color: var(--muted); font-weight: 400; line-height: 1.45; }
+.arrival .onboardingCard select, .terminalChoice select { width: 100%; min-width: 0; min-height: 42px; }
+
+@media (max-width: 820px) {
+  .arrival .landscape { min-height: 178px; gap: 22px; padding: 12px 20px 17px; }
+  .arrival .landscape small, .arrival .landscape p { display: none; }
+  .arrival .landscape:after { background: linear-gradient(120deg,#0e1229a8,transparent 75%),linear-gradient(transparent 35%,#0e1229ee); }
+  .arrival .landscape h1 { font-size: 29px; margin: 0; }
+  .arrival .onboardingCard { padding: 20px; gap: 10px; }
+  .arrival .onboardingCard label { margin-top: 4px; }
+  .arrival .onboardingCard .eyebrow { display: none; }
+  .arrival .onboardingCard select { font-size: 16px; }
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="448" viewBox="0 0 1200 448" role="img" aria-labelledby="title desc">
+  <title id="title">How Native Lab runs in the browser</title>
+  <desc id="desc">Lessons and the project editor use a React interface. Two separate workers run code and check types. Progress and drafts are stored in the browser. The learner can download a workspace backup or an Expo project.</desc>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#1c2141"/><stop offset="1" stop-color="#0d1021"/></linearGradient>
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#ab9afa"/></marker>
+    <style>
+      text{font-family:Inter,Arial,sans-serif;fill:#f8f8ff}
+      .label{font-family:monospace;font-weight:bold;font-size:18px;letter-spacing:2px;fill:#b9afff}
+      .name{font-weight:700;font-size:25px}
+      .body{font-size:21px;fill:#d0d4ec}
+      .link{fill:none;stroke:#ab9afa;stroke-width:3;marker-end:url(#head)}
+      .block{fill:#202640;stroke:#43496a;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1200" height="448" fill="url(#surface)" rx="24"/>
+  <g fill="none" stroke="#ab9afa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M57 48 40 57l17 9 17-9ZM40 65l17 9 17-9M40 73l17 9 17-9"/>
+  </g>
+  <text x="94" y="73" font-size="30" font-weight="700">Inside the browser</text>
+  <text x="54" y="138" class="label">LEARN</text>
+  <text x="450" y="138" class="label">INTERACT</text>
+  <text x="843" y="138" class="label">PROCESS</text>
+  <path d="M352 220H434" class="link"/>
+  <path d="M753 219H827" class="link" marker-start="url(#head)"/>
+  <path d="M753 250H786V333H827" class="link" marker-start="url(#head)"/>
+  <path d="M603 280V307" class="link" marker-start="url(#head)"/>
+  <path d="M439 355H363" class="link"/>
+  <rect class="block" x="43" y="162" width="309" height="118" rx="16"/>
+  <text x="66" y="210" class="name">Course content</text>
+  <text x="66" y="249" class="body">Lessons · labs · projects</text>
+  <rect x="447" y="162" width="300" height="118" rx="16" fill="#38315e" stroke="#a795fb" stroke-width="2"/>
+  <text x="469" y="210" class="name">React interface</text>
+  <text x="469" y="249" class="body">Editor · preview · trace</text>
+  <rect x="447" y="317" width="300" height="81" rx="16" fill="#163a40" stroke="#51c5a8" stroke-width="1.5"/>
+  <text x="469" y="349" class="name">Local workspace</text>
+  <text x="469" y="379" class="body">Progress · drafts</text>
+  <rect x="43" y="317" width="309" height="81" rx="16" fill="#163a40" stroke="#51c5a8" stroke-width="1.5"/>
+  <text x="66" y="349" class="name">Downloads</text>
+  <text x="66" y="379" class="body">Backup JSON · Expo ZIP</text>
+  <rect class="block" x="840" y="162" width="316" height="108" rx="16"/>
+  <text x="862" y="205" class="name">QuickJS worker</text>
+  <text x="862" y="242" class="body">Runs code and tests</text>
+  <rect class="block" x="840" y="290" width="316" height="108" rx="16"/>
+  <text x="862" y="333" class="name">TypeScript worker</text>
+  <text x="862" y="370" class="body">Checks workspace files</text>
+</svg>

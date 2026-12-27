@@ -1,0 +1,2526 @@
+.scene {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 410 / 226;
+  max-height: none;
+  display: block;
+  overflow: hidden;
+  border-radius: 11px;
+  max-width: 100%;
+}
+.dynamic {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: hidden;
+  border-radius: 11px;
+  max-width: 100%;
+}
+.illustrated,
+.walkthrough {
+  display: grid;
+  grid-template-columns: 1fr minmax(170px, 25%);
+  align-items: center;
+  overflow: hidden;
+}
+.illustrated > div {
+  padding: 18px 24px;
+  display: grid;
+  gap: 7px;
+}
+.illustrated p,
+.walkthrough p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.illustrated a {
+  justify-self: start;
+}
+.illustrated .scene,
+.walkthrough .scene {
+  border-radius: 0;
+}
+.cards + .illustrated {
+  margin-top: 18px;
+}
+.walkthrough {
+  grid-template-columns: minmax(260px, 42%) minmax(0, 1fr);
+  background: linear-gradient(105deg, #41377025, var(--panel));
+}
+.walkthrough .stack {
+  gap: 12px;
+}
+.pathsteps,
+.rounds {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.pathsteps button,
+.rounds button {
+  padding: 8px 10px;
+  font-size: 13px;
+}
+.pathsteps button {
+  gap: 4px;
+}
+.pathsteps .lucide {
+  width: 14px;
+}
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 18px;
+}
+.projectGrid a {
+  gap: 13px;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+.projectGrid a:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+.projectGrid small {
+  margin-top: auto;
+}
+.lessonArt {
+  background: linear-gradient(90deg, #2f2952, #19192d);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.lessonArt .scene {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 410 / 226;
+}
+.dynamic,
+.pipeline,
+.blueprint {
+  background-color: #19182d;
+  background-image: radial-gradient(#41385f 1px, transparent 1px);
+  background-size: 16px 16px;
+  border-radius: 12px;
+}
+.moving,
+.dynamic circle {
+  transition: all 0.36s;
+}
+.pipeline {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 22px 10px;
+  color: #ebe9ff;
+  min-width: 0;
+  animation: rise 0.34s;
+}
+.pipeline small {
+  color: #c7bae8;
+  letter-spacing: 0.12em;
+}
+.pipeline code,
+.replay {
+  font-family: var(--font-mono);
+  font-size: calc(13px * var(--code-scale, 1));
+  font-weight: 400;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pipeline > code {
+  background: #473f76;
+  border: 1px solid #7565c0;
+  border-radius: 9px;
+  padding: 12px;
+  max-width: 100%;
+}
+.values {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.values code {
+  padding: 6px 10px;
+  background: #97e7d4;
+  color: #113229;
+  border-radius: 8px;
+  animation: rise 0.3s;
+}
+@keyframes rise {
+  from {
+    transform: translateY(5px);
+    opacity: 0.4;
+  }
+}
+.worktable {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(220px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.blueprint {
+  padding: 20px 10px;
+  display: grid;
+  place-items: center;
+}
+.handset {
+  width: min(100%, 310px);
+  background: #fff;
+  color: #22213f;
+  min-height: 454px;
+  max-height: 610px;
+  overflow: auto;
+  border: 6px solid #090b1e;
+  border-radius: 32px;
+  box-shadow:
+    0 0 0 2px #706f98,
+    0 15px 24px #05032042;
+  padding: 10px 14px 24px;
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+}
+.handset:before {
+  content: "";
+  background: #101124;
+  display: block;
+  border-radius: 8px;
+  height: 10px;
+  width: 72px;
+  align-self: center;
+  margin-bottom: 13px;
+  flex-shrink: 0;
+}
+.handset button {
+  cursor: grab;
+  display: block;
+  flex-shrink: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.handset button:hover {
+  outline: 1px dashed #6241c4;
+}
+.handset button[aria-pressed="true"] {
+  outline: 2px solid #7959ee;
+  outline-offset: 2px;
+}
+.inspect {
+  gap: 13px;
+}
+.inspect label {
+  font-size: 13px;
+  color: var(--muted);
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.inspect input {
+  width: 100%;
+  min-width: 0;
+}
+.inspect input[type="color"] {
+  height: 36px;
+  padding: 2px;
+  width: 76px;
+  cursor: pointer;
+}
+.inspect input[type="range"] {
+  accent-color: var(--accent);
+}
+.inspect .sub {
+  padding: 9px;
+}
+.replay {
+  padding: 12px 0;
+  border-radius: 10px;
+  background: #101119;
+  color: #c4bedd;
+  min-width: 0;
+}
+.replay div {
+  padding: 3px 12px;
+}
+.replay div:first-child {
+  color: #8fe8d3;
+  margin-bottom: 6px;
+}
+.replay b {
+  display: inline-block;
+  width: 30px;
+  color: #a198c6;
+  user-select: none;
+}
+.activeLine {
+  background: #483a7b;
+  color: white;
+  box-shadow: inset 3px 0 #b199ff;
+}
+.replay + .timeline {
+  max-height: 190px;
+  overflow: auto;
+  position: relative;
+}
+.timeline button,
+.answer,
+.stack .sub,
+.stack .selected,
+.stack .explanation,
+.stack .link {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  max-width: 100%;
+}
+@media (max-width: 1050px) {
+  .walkthrough {
+    grid-template-columns: 1fr;
+  }
+  .walkthrough .scene {
+    max-height: none;
+  }
+  .illustrated {
+    grid-template-columns: 1fr 190px;
+  }
+}
+@media (max-width: 680px) {
+  .worktable,
+  .illustrated {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .illustrated .scene {
+    order: -1;
+    max-height: none;
+    background: #1b192f;
+  }
+  .illustrated > div {
+    padding: 16px;
+  }
+  .handset {
+    min-height: 355px;
+  }
+  .inspect {
+    gap: 10px;
+  }
+  .lessonArt .scene {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 410 / 226;
+  }
+  .pathsteps button {
+    font-size: 12px;
+  }
+  .rounds {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .stack .flex {
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moving,
+  .dynamic circle,
+  .projectGrid a,
+  .pipeline,
+  .values code {
+    animation: none;
+    transition: none;
+  }
+}
+.previewDevice {
+  background: #f6f6ff;
+  color: #22213f;
+  max-width: 390px;
+  min-height: 280px;
+  border: 5px solid #25243b;
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 12px 24px #05052333;
+}
+.previewDevice input {
+  background: #fff;
+  color: #22213f;
+  border: 1px solid #a4a1bc;
+  min-width: 0;
+  max-width: 100%;
+}
+.previewDevice input::placeholder {
+  color: #66657c;
+}
+.previewDevice .primary {
+  color: #fff;
+}
+.previewDevice button:disabled {
+  opacity: 0.6;
+}
+.walkthrough .explanation {
+  font-size: 14px;
+  color: var(--muted);
+}
+.flowtag {
+  animation: appear 0.25s ease;
+}
+dialog .scene {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 410 / 226;
+}
+dialog .illustrated {
+  display: flex;
+  flex-direction: column-reverse;
+}
+@keyframes appear {
+  from {
+    opacity: 0.3;
+  }
+}
+@media (max-width: 600px) {
+  .output:has(.previewDevice) {
+    padding: 6px;
+  }
+  .previewDevice > div {
+    padding: 20px 6px !important;
+  }
+}
+
+/* V0.4 learning instruments */
+.anatomyGrid {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.8fr) minmax(0, 1.2fr);
+  overflow: hidden;
+}
+.anatomyGrid > div {
+  min-width: 0;
+}
+.anatomyVisual {
+  border-left: 1px solid var(--border);
+}
+.anatomyTabs button {
+  font-size: 0.82rem;
+}
+.propList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 620px;
+  overflow: auto;
+}
+.propList button {
+  padding: 12px;
+  border-radius: 9px;
+  text-align: left;
+  justify-content: space-between;
+  background: var(--field);
+  border: 1px solid var(--border);
+}
+.propList button span {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+.propList button.active {
+  background: var(--active);
+  border-color: var(--accent);
+}
+.architectureSvg {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  display: block;
+}
+.fileStudy,
+.inspectorGrid {
+  display: grid;
+  grid-template-columns: minmax(145px, 0.65fr) minmax(0, 1.35fr);
+  gap: 16px;
+}
+.fileStudy > * {
+  min-width: 0;
+}
+.fileList {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.fileList button,
+.inspectorGrid button {
+  justify-content: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.fileList button span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.contrast,
+.reviewMetrics > div,
+.debugGrid > div {
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  min-width: 0;
+}
+.diagnostic summary small {
+  margin-left: 6px;
+}
+.diagnostic[open] summary {
+  margin-bottom: 16px;
+}
+.repair textarea {
+  min-height: 160px;
+  font-family: var(--font-mono);
+  font-size: calc(0.85rem * var(--code-scale, 1));
+  padding: 14px;
+}
+.testResults {
+  display: grid;
+  gap: 8px;
+}
+.testRow {
+  display: grid;
+  grid-template-columns: minmax(66px, auto) 1fr;
+  gap: 6px 12px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  background: var(--field);
+  border-radius: 8px;
+}
+.testRow code,
+.testRow small {
+  overflow-wrap: anywhere;
+}
+.testRow small {
+  grid-column: 2;
+}
+.reviewMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.reviewMetrics > div {
+  display: grid;
+  gap: 6px;
+}
+.reviewMetrics strong {
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+.reviewRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  justify-content: space-between;
+}
+.reviewRow:hover {
+  color: var(--accent);
+}
+.debugGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.debugGrid > div:last-child {
+  grid-column: 1/-1;
+}
+.debugGrid > div {
+  display: grid;
+  gap: 7px;
+}
+.debugGrid > div > div,
+.propRead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 5px;
+  overflow-wrap: anywhere;
+  border-radius: 4px;
+  padding: 4px;
+}
+.debugGrid code,
+.debugGrid span,
+.propRead span {
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.debugGrid .changed {
+  background: var(--active);
+  color: var(--accent);
+}
+.inspectPreview [data-node]:hover {
+  outline: 2px dashed #9072ff;
+  outline-offset: 2px;
+  cursor: crosshair;
+}
+.inspectorGrid {
+  padding-top: 13px;
+}
+.inspectorGrid pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.inspectorGrid > div {
+  max-height: 320px;
+  overflow: auto;
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .anatomyGrid,
+  .fileStudy,
+  .inspectorGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .anatomyVisual {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .propList {
+    max-height: 260px;
+  }
+  .reviewMetrics {
+    gap: 5px;
+  }
+  .reviewMetrics > div {
+    padding: 9px;
+  }
+  .reviewMetrics small {
+    font-size: 0.67rem;
+  }
+  .testRow {
+    grid-template-columns: 1fr;
+  }
+  .testRow small {
+    grid-column: 1;
+  }
+  .debugGrid {
+    grid-template-columns: 1fr;
+  }
+}
+.output.inspecting {
+  max-height: none;
+  overflow: visible;
+}
+
+/* Component Anatomy — live iPhone preview */
+.anatomyTabs {
+  gap: 7px;
+}
+.anatomyTabs .anatomyTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  min-height: 36px;
+  border-radius: 6px;
+  font-family: var(--font-pixel);
+  font-size: calc(0.82rem * var(--ui-size-tight, 1));
+  letter-spacing: calc(0.02em + var(--ui-tracking));
+  text-transform: uppercase;
+  box-shadow: inset 0 -2px 0 #00000022;
+}
+.anatomyTabs .anatomyTab.selected {
+  background: #292342;
+  color: var(--accent);
+  border: 1px solid #6d4ed488;
+}
+.anatomyTabs .anatomyTab.sub {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.anatomyTabs .anatomyTab:hover {
+  border-color: var(--accent);
+  color: var(--fg);
+}
+.anatomyTabs .anatomyPixelIcon {
+  flex: none;
+  image-rendering: pixelated;
+}
+.anatomyTitle {
+  align-items: center;
+  gap: 10px;
+}
+.anatomyTitle .anatomyPixelIcon {
+  image-rendering: pixelated;
+}
+.anatomyPreviewBlock {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.anatomyPreviewHead {
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-top: 4px;
+}
+.anatomyTryLabel {
+  margin: 0;
+  font-family: var(--font-pixel);
+  text-transform: uppercase;
+  letter-spacing: calc(0.08em + var(--ui-tracking));
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.anatomyPreviewState {
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* iPhone hardware frame */
+.iphonePreview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.iphoneStage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 24px 12px 26px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background:
+    radial-gradient(380px 240px at 50% 4%, #6d4ed43d, transparent 72%),
+    radial-gradient(300px 200px at 92% 96%, #2c9f8229, transparent 72%),
+    var(--field);
+  overflow: hidden;
+}
+.iphoneDevice {
+  position: relative;
+  width: min(100%, 312px);
+  aspect-ratio: 312 / 656;
+  padding: 8px;
+  border-radius: 54px;
+  background: linear-gradient(
+    145deg,
+    #91949b 0%,
+    #45474c 12%,
+    #1b1c1f 36%,
+    #0c0d0f 58%,
+    #313338 82%,
+    #777a82 100%
+  );
+  box-shadow:
+    0 34px 60px #05060d66,
+    0 12px 28px #05060d4d,
+    inset 0 2px 1px #ffffff38,
+    inset 0 -2px 2px #000000b3;
+}
+.iphoneDevice::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 49px;
+  background: #050506;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+  pointer-events: none;
+}
+.iphoneSideBtn {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #55575d, #1b1c1f);
+  box-shadow: inset 0 0 0 0.5px #ffffff1f;
+}
+.iphoneSideBtn.action {
+  left: -3px;
+  top: 100px;
+  height: 26px;
+}
+.iphoneSideBtn.volUp {
+  left: -3px;
+  top: 148px;
+  height: 52px;
+}
+.iphoneSideBtn.volDown {
+  left: -3px;
+  top: 210px;
+  height: 52px;
+}
+.iphoneSideBtn.power {
+  right: -3px;
+  top: 168px;
+  height: 82px;
+}
+
+/* Screen tokens: light iOS by default, dark iOS with the app theme */
+.iphonePreview .iphoneScreen {
+  --ios-font:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Segoe UI", "Inter Variable", "Helvetica Neue", Arial, sans-serif;
+  --ios-bg: #f2f2f7;
+  --ios-surface: #ffffff;
+  --ios-surface2: #e6e6ee;
+  --ios-field: #ffffff;
+  --ios-text: #111114;
+  --ios-muted: #6b6b73;
+  --ios-border: #d4d4de;
+  --ios-sep: #e4e4ec;
+  --ios-blue: #007aff;
+  --ios-green: #34c759;
+  --ios-orange: #ff9500;
+  --ios-key: #ffffff;
+  --ios-key-shadow: 0 1px 0 #0000003d;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 46px;
+  background: var(--ios-bg);
+  color: var(--ios-text);
+  color-scheme: light;
+  font-family: var(--ios-font);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-align: left;
+  box-shadow: inset 0 0 0 1px #ffffff0f;
+}
+:root[data-theme="dark"] .iphonePreview .iphoneScreen {
+  --ios-bg: #000000;
+  --ios-surface: #1c1c1e;
+  --ios-surface2: #2c2c2e;
+  --ios-field: #2c2c2e;
+  --ios-text: #f5f5f7;
+  --ios-muted: #98989f;
+  --ios-border: #3a3a3e;
+  --ios-sep: #2f2f33;
+  --ios-blue: #0a84ff;
+  --ios-green: #30d158;
+  --ios-orange: #ff9f0a;
+  --ios-key: #6b6b70;
+  --ios-key-shadow: 0 1px 0 #0000008c;
+  color-scheme: dark;
+}
+.iphonePreview .iphoneScreen button,
+.iphonePreview .iphoneScreen input,
+.iphonePreview .iphoneScreen textarea,
+.iphonePreview .iphoneScreen select,
+.iphonePreview .iphoneScreen label {
+  font-family: var(--ios-font);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.iphonePreview .iphoneScreen button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1.2;
+  box-shadow: none;
+}
+.iphonePreview .iphoneScreen input,
+.iphonePreview .iphoneScreen textarea {
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+.iphonePreview .iphoneScreen svg {
+  display: block;
+  flex: none;
+}
+
+/* Status bar, Dynamic Island and home indicator */
+.iphoneStatus {
+  position: relative;
+  z-index: 4;
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 92px 1fr;
+  align-items: center;
+  height: 46px;
+  padding: 8px 22px 0;
+  background: var(--ios-bg);
+  color: var(--ios-text);
+  font-family: var(--ios-font);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+.iphoneClock {
+  justify-self: start;
+  padding-top: 2px;
+}
+.iphoneIsland {
+  justify-self: center;
+  width: 90px;
+  height: 26px;
+  border-radius: 20px;
+  background: #040405;
+  box-shadow: inset 0 0 0 1px #ffffff0a;
+}
+.iphoneStatusIcons {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding-top: 2px;
+}
+.iphoneScreen[data-status-tone="light"] .iphoneStatus {
+  background: #0b0b0d;
+  color: #ffffff;
+}
+.iphoneScreen[data-status-tone="dark"] .iphoneStatus {
+  background: #f2f2f7;
+  color: #111114;
+}
+.iphoneScreen[data-status-hidden="true"] .iphoneClock,
+.iphoneScreen[data-status-hidden="true"] .iphoneStatusIcons {
+  visibility: hidden;
+}
+.iphoneViewport {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--ios-bg);
+}
+.iphoneHome {
+  position: relative;
+  z-index: 4;
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 22px;
+  background: var(--ios-bg);
+}
+.iphoneHome span {
+  width: 116px;
+  height: 5px;
+  border-radius: 4px;
+  background: var(--ios-text);
+  opacity: 0.86;
+}
+.iphoneNativeNote {
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid #ffd16633;
+  border-radius: 8px;
+  background: #ffd16612;
+  color: #e9c46a;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Shared iOS page primitives */
+.iosPage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px 16px 10px;
+  overflow: hidden;
+  background: var(--ios-bg);
+}
+.iosLargeTitle {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 2px 2px 4px;
+}
+.iosLargeTitle strong {
+  color: var(--ios-text);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+.iosLargeTitle span {
+  color: var(--ios-muted);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.iosCaption {
+  flex: none;
+  padding: 0 2px;
+  color: var(--ios-muted);
+  font-size: 11.5px;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+.iosInfoCard {
+  flex: none;
+  display: grid;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--ios-surface);
+}
+.iosInfoRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--ios-sep);
+  font-size: 12px;
+}
+.iosInfoRow:last-child {
+  border-bottom: 0;
+}
+.iosInfoRow > span {
+  color: var(--ios-muted);
+}
+.iosInfoRow b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ios-text);
+  font-weight: 650;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* View — flex layout stage */
+.iosFlexStage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--ios-surface2);
+  overflow: hidden;
+}
+.iosFlexTile {
+  display: grid;
+  place-items: center;
+  min-width: 54px;
+  min-height: 44px;
+  padding: 12px 15px;
+  border-radius: 14px;
+  color: #24212e;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.1;
+}
+.iosFlexTile.tile0 {
+  background: #c7b9ff;
+}
+.iosFlexTile.tile1 {
+  background: #9fe3d8;
+}
+.iosFlexTile.tile2 {
+  background: #ffd2a6;
+}
+
+/* Text */
+.iosTextCard {
+  flex: none;
+  display: grid;
+  gap: 8px;
+  min-height: 150px;
+  padding: 18px 16px;
+  border: 1px solid var(--ios-border);
+  border-radius: 18px;
+  background: var(--ios-surface);
+}
+.iosKicker {
+  color: var(--ios-blue);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.iosArticleText {
+  margin: 0;
+  color: var(--ios-text);
+  overflow-wrap: anywhere;
+}
+
+/* TextInput */
+.iosFormCard {
+  flex: none;
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--ios-border);
+  border-radius: 18px;
+  background: var(--ios-surface);
+}
+.iphonePreview .iphoneScreen .iosFieldLabel {
+  display: block;
+  margin: 0;
+  color: var(--ios-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.iphonePreview .iphoneScreen .iosInput {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 13px 14px;
+  border: 1px solid var(--ios-border);
+  border-radius: 12px;
+  background: var(--ios-field);
+  color: var(--ios-text);
+  font-family: var(--ios-font);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+  outline: none;
+  box-shadow: none;
+  appearance: none;
+}
+.iphonePreview .iphoneScreen .iosInput::placeholder {
+  color: var(--ios-muted);
+  opacity: 0.85;
+}
+.iphonePreview .iphoneScreen .iosInput:focus {
+  border-color: var(--ios-blue);
+  box-shadow: 0 0 0 3px #0a84ff26;
+}
+.iphonePreview .iphoneScreen .iosInput:disabled {
+  opacity: 0.5;
+}
+.iphonePreview .iphoneScreen .iosTextarea {
+  min-height: 132px;
+  resize: none;
+}
+.iosFieldMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ios-muted);
+  font-size: 11px;
+}
+
+/* Buttons */
+.iosActionCard {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 20px 16px;
+  border: 1px solid var(--ios-border);
+  border-radius: 20px;
+  background: var(--ios-surface);
+  text-align: center;
+}
+.iosActionCard.compact {
+  padding: 16px 14px;
+}
+.iosActionCard strong {
+  color: var(--ios-text);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.iosActionCard p {
+  max-width: 226px;
+  margin: 0;
+  color: var(--ios-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.iosActionMark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0a84ff24;
+  color: var(--ios-blue);
+}
+.iphonePreview .iphoneScreen .iosPrimaryButton {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--ios-blue);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  box-shadow: inset 0 1px 0 #ffffff2e;
+  transition:
+    opacity 0.12s ease,
+    transform 0.12s ease;
+}
+.iphonePreview .iphoneScreen .iosPrimaryButton:active:not(:disabled) {
+  opacity: var(--press-opacity, 0.2);
+  transform: scale(0.99);
+}
+.iphonePreview .iphoneScreen .iosPrimaryButton:disabled {
+  opacity: var(--disabled-opacity, 0.45);
+  cursor: default;
+}
+.iosPressCount {
+  color: var(--ios-muted);
+  font-size: 12px;
+  text-align: center;
+}
+.iosPressCount b {
+  color: var(--ios-text);
+  font-weight: 650;
+}
+
+/* Lists */
+.iosListPage {
+  gap: 8px;
+}
+.iosListScroll {
+  flex: 1;
+  min-height: 0;
+  margin-inline: -16px;
+  padding: 0 16px 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #8e8e9355 transparent;
+}
+.iosListScroll::-webkit-scrollbar {
+  width: 4px;
+}
+.iosListScroll::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: #8e8e9355;
+}
+.iosListSection + .iosListSection {
+  margin-top: 14px;
+}
+.iosSectionHeader {
+  padding: 0 10px 6px;
+  color: var(--ios-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.iosInsetGroup {
+  display: grid;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--ios-surface);
+}
+.iosRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--ios-sep);
+}
+.iosRow:last-child {
+  border-bottom: 0;
+}
+.iosRowIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+.iosRowText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.iosRowText strong {
+  overflow: hidden;
+  color: var(--ios-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.iosRowText small {
+  overflow: hidden;
+  color: var(--ios-muted);
+  font-size: 11.5px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.iosRowChevron {
+  color: var(--ios-muted);
+  opacity: 0.65;
+}
+.iosEmptyState {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--ios-muted);
+  text-align: center;
+}
+.iosEmptyIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--ios-surface);
+  color: var(--ios-muted);
+}
+.iosEmptyState strong {
+  color: var(--ios-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+.iosEmptyState small {
+  color: var(--ios-muted);
+  font-size: 11.5px;
+}
+.iosHScroll {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-inline: -16px;
+  padding: 2px 16px 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #8e8e9355 transparent;
+}
+.iosHCard {
+  flex: 0 0 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--ios-surface);
+}
+.iosHCardArt {
+  display: grid;
+  place-items: center;
+  height: 86px;
+  margin-bottom: 3px;
+  border-radius: 11px;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+}
+.iosHCard strong {
+  color: var(--ios-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.iosHCard small {
+  color: var(--ios-muted);
+  font-size: 10.5px;
+}
+.iosGridList {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.iosGridCell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 12px 10px;
+  border-radius: 14px;
+  background: var(--ios-surface);
+}
+.iosGridCell strong {
+  overflow: hidden;
+  color: var(--ios-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.iosGridCell small {
+  color: var(--ios-muted);
+  font-size: 10.5px;
+}
+
+/* Image */
+.iosPhotoFrame {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--ios-surface2);
+}
+.iosPhotoFrame svg {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 4px;
+}
+
+/* Switch + settings rows */
+.iosSettingsGroup {
+  flex: none;
+  display: grid;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--ios-surface);
+}
+.iosSettingsRow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 49px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--ios-sep);
+}
+.iosSettingsRow:last-child {
+  border-bottom: 0;
+}
+.iosRowGlyph {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  color: #ffffff;
+}
+.iosRowGlyph.purple {
+  background: #af52de;
+}
+.iosRowGlyph.blue {
+  background: #007aff;
+}
+.iosRowGlyph.green {
+  background: #34c759;
+}
+.iosRowLabel {
+  flex: 1;
+  min-width: 0;
+  color: var(--ios-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+.iosRowValue {
+  min-width: 0;
+  color: var(--ios-muted);
+  font-size: 13px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.iphonePreview .iphoneScreen .iosSwitch {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 51px;
+  height: 31px;
+  padding: 2px;
+  border-radius: 16px;
+  background: var(--ios-surface2);
+  box-shadow: inset 0 0 0 1px var(--ios-border);
+  transition: background 0.2s ease;
+}
+.iphonePreview .iphoneScreen .iosSwitch span {
+  display: block;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 2px 5px #00000040,
+    0 1px 1px #00000026;
+  transition: transform 0.2s ease;
+}
+.iphonePreview .iphoneScreen .iosSwitch.on {
+  justify-content: flex-start;
+  background: var(--ios-green);
+  box-shadow: inset 0 0 0 1px transparent;
+}
+.iphonePreview .iphoneScreen .iosSwitch.on span {
+  transform: translateX(20px);
+}
+.iphonePreview .iphoneScreen .iosSwitch.disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ActivityIndicator */
+.iosCenterCard {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--ios-surface);
+  text-align: center;
+}
+.iosCenterCard strong {
+  color: var(--ios-text);
+  font-size: 15px;
+  font-weight: 650;
+}
+.iosCenterCard > span {
+  color: var(--ios-muted);
+  font-size: 12px;
+}
+.iosSpinner {
+  border: 3px solid var(--ios-surface2);
+  border-top-color: var(--ios-blue);
+  border-radius: 50%;
+  animation: iosSpin 0.8s linear infinite;
+}
+@keyframes iosSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.iosDone {
+  display: grid;
+  place-items: center;
+  color: var(--ios-green);
+}
+.iosColorDot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #ffffff33;
+}
+
+/* Modal + sheet */
+.iosHomeHero {
+  flex: none;
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--ios-surface);
+}
+.iosHomeBadge {
+  justify-self: start;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #0a84ff1f;
+  color: var(--ios-blue);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.iosHomeHero strong {
+  margin-top: 2px;
+  color: var(--ios-text);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.iosHomeHero p {
+  margin: 0;
+  color: var(--ios-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.iosModalBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: #00000066;
+  animation: iosFade 0.2s ease both;
+}
+.iosModalBackdrop.clear {
+  background: transparent;
+}
+.iosSheet {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 18px 20px;
+  border-radius: 22px 22px 0 0;
+  background: var(--ios-surface);
+  box-shadow: 0 -12px 32px #00000040;
+  animation: iosSheetUp 0.28s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.iosGrabber {
+  justify-self: center;
+  width: 36px;
+  height: 5px;
+  border-radius: 4px;
+  background: var(--ios-muted);
+  opacity: 0.45;
+}
+.iosSheet > strong {
+  margin-top: 4px;
+  color: var(--ios-text);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.iosSheet > p {
+  margin: 0;
+  color: var(--ios-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.iosSheetActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ios-sep);
+  font-size: 15px;
+}
+.iosSheetActions span {
+  color: var(--ios-muted);
+}
+.iosSheetActions b {
+  color: var(--ios-blue);
+  font-weight: 600;
+}
+@keyframes iosFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes iosSheetUp {
+  from {
+    transform: translateY(42px);
+    opacity: 0.5;
+  }
+}
+
+/* RefreshControl */
+.iosRefreshBanner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: var(--ios-surface);
+  color: var(--ios-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.iosRefreshBanner.active {
+  color: var(--ios-blue);
+}
+.iosMiniSpinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--ios-surface2);
+  border-top-color: var(--ios-blue);
+  border-radius: 50%;
+  animation: iosSpin 0.8s linear infinite;
+}
+.iosRefreshFoot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 2px;
+}
+.iphonePreview .iphoneScreen .iosTintButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: #0a84ff1f;
+  color: var(--ios-blue);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.iosRefreshFoot .iosCaption {
+  padding: 0;
+  text-align: right;
+}
+
+/* SafeAreaView */
+.iosSafeStage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--ios-border);
+  border-radius: 20px;
+  background: var(--ios-surface2);
+}
+.iosSafeBand {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: repeating-linear-gradient(
+    135deg,
+    #ff9f0a2e 0 8px,
+    #ff9f0a12 8px 16px
+  );
+  color: var(--ios-orange);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.iosSafeBand.bottom {
+  border-top: 1px solid #ff9f0a33;
+}
+.iosSafeContent {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  margin: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--ios-surface);
+  text-align: center;
+}
+.iosSafeLock {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #34c75926;
+  color: var(--ios-green);
+}
+.iosSafeContent strong {
+  color: var(--ios-text);
+  font-size: 16px;
+  font-weight: 650;
+}
+.iosSafeContent p {
+  margin: 0;
+  color: var(--ios-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* KeyboardAvoidingView */
+.iosKeyboardPage {
+  position: relative;
+  padding-bottom: 0;
+  gap: 8px;
+}
+.iosKeyboardCaption {
+  flex: none;
+  padding: 0 2px;
+  color: var(--ios-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.iosMessageArea {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 4px;
+  overflow: hidden;
+}
+.iosBubble {
+  max-width: 82%;
+  padding: 8px 11px;
+  border-radius: 16px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.iosBubble.left {
+  align-self: flex-start;
+  border-bottom-left-radius: 5px;
+  background: var(--ios-surface);
+  color: var(--ios-text);
+}
+.iosBubble.right {
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+  background: var(--ios-blue);
+  color: #ffffff;
+}
+.iosComposer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 6px 6px 6px 13px;
+  border: 1px solid var(--ios-border);
+  border-radius: 19px;
+  background: var(--ios-field);
+}
+.iosComposer span {
+  flex: 1;
+  color: var(--ios-muted);
+  font-size: 12.5px;
+}
+.iosComposer button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-height: 28px;
+  padding: 0 11px;
+  border-radius: 14px;
+  background: var(--ios-blue);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.iosKeyboard {
+  flex: none;
+  display: grid;
+  gap: 7px;
+  margin-inline: -16px;
+  padding: 9px 4px 12px;
+  border-top: 1px solid var(--ios-border);
+  background: var(--ios-surface2);
+}
+.iosKeyboard.overlay {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin-inline: 0;
+  box-shadow: 0 -10px 24px #00000026;
+}
+.iosKeyRow {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 4%;
+}
+.iosKey {
+  flex: 1 1 0;
+  display: grid;
+  place-items: center;
+  max-width: 28px;
+  height: 34px;
+  padding: 0;
+  border-radius: 5px;
+  background: var(--ios-key);
+  color: var(--ios-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: var(--ios-key-shadow);
+}
+.iosKey.wide {
+  flex: 1.35;
+  max-width: 38px;
+  font-size: 12px;
+}
+.iosKey.small {
+  flex: 1.45;
+  max-width: 42px;
+  font-size: 10px;
+  background: var(--ios-surface);
+  color: var(--ios-muted);
+}
+.iosKey.space {
+  flex: 4.2;
+  max-width: 132px;
+  font-size: 11px;
+}
+
+@media (max-width: 760px) {
+  .iphoneStage {
+    padding: 16px 10px 18px;
+  }
+  .anatomyPreviewState {
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iosSpinner,
+  .iosMiniSpinner {
+    animation-duration: 2.4s;
+  }
+  .iosModalBackdrop,
+  .iosSheet {
+    animation: none;
+  }
+  .iphonePreview .iphoneScreen .iosSwitch,
+  .iphonePreview .iphoneScreen .iosSwitch span,
+  .iphonePreview .iphoneScreen .iosPrimaryButton {
+    transition: none;
+  }
+}
+
+/* Code-prefixed labels and values in Component Anatomy */
+.anatomyTabs .anatomyTab .inlineCode {
+  font-size: calc(0.74rem * var(--code-scale, 1));
+  letter-spacing: 0;
+  text-transform: none;
+}
+.propList button strong {
+  font-family: var(--font-mono);
+  font-size: calc(0.78rem * var(--code-scale, 1));
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.propList button small {
+  font-family: var(--font-mono);
+  font-size: calc(0.66rem * var(--code-scale, 1));
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .anatomyVisual h3 {
+  font-family: var(--font-mono);
+  font-size: calc(1rem * var(--code-scale, 1));
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .anatomyVisual select {
+  font-family: var(--font-mono);
+  font-size: calc(0.78rem * var(--code-scale, 1));
+  letter-spacing: 0;
+  text-transform: none;
+}
+.anatomyTitle h2 .inlineCode {
+  font-size: calc(1.08rem * var(--code-scale, 1));
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Multi-prop interactive inspector + callback event log */
+.anatomyInspector {
+  gap: 10px;
+  border-color: var(--border);
+  background: var(--field);
+}
+.anatomyInspectorHead {
+  align-items: flex-start;
+  gap: 8px;
+}
+.anatomyInspectorHead strong {
+  display: block;
+  color: var(--fg);
+  font-family: var(--font-pixel);
+  font-size: calc(0.95rem * var(--ui-size-scale, 1));
+  font-weight: 400;
+  letter-spacing: var(--ui-tracking);
+}
+.anatomyInspectorHead small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.anatomyInspectorHead .sub {
+  min-height: 32px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+}
+.propInspector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.propInspectorRow {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--panel);
+}
+.propInspectorRow.selected {
+  border-color: #6d4ed4;
+  box-shadow: 0 0 0 1px #6d4ed455;
+}
+.propInspectorRow.passive {
+  opacity: 0.82;
+}
+.propInspectorTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.propInspectorName {
+  justify-content: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  min-height: 0;
+  color: var(--fg);
+  font-size: inherit;
+}
+.propInspectorName .inlineCode {
+  font-size: 0.82rem;
+}
+.propInspectorTitle small {
+  min-width: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0;
+  line-height: 1.25;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.propInspectorControl {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.propInspectorControl select,
+.propInspectorControl input[type="text"],
+.propInspectorControl input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 8px;
+  font-family: var(--font-mono);
+  font-size: calc(0.74rem * var(--code-scale, 1));
+  letter-spacing: 0;
+}
+.propInspectorControl input[type="number"] {
+  appearance: auto;
+}
+.propInspectorControl input[type="color"] {
+  flex: none;
+  width: 34px;
+  height: 32px;
+  padding: 2px;
+  cursor: pointer;
+}
+.propColorControl {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.propColorControl input[type="text"] {
+  flex: 1;
+}
+.iphonePreview .anatomy .propToggle,
+.anatomy .propToggle {
+  width: 44px;
+  height: 26px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--field);
+  justify-content: flex-start;
+}
+.propToggle span {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px #00000066;
+  transition: transform 0.16s ease;
+}
+.propToggle.on {
+  border-color: #34b759;
+  background: #34b759;
+}
+.propToggle.on span {
+  transform: translateX(18px);
+}
+.propPassiveText {
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+.anatomyEventLog {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--field);
+}
+.anatomyEventLog > .flex {
+  align-items: center;
+  gap: 8px;
+}
+.anatomyEventLog strong {
+  font-family: var(--font-pixel);
+  font-size: calc(0.86rem * var(--ui-size-scale, 1));
+  font-weight: 400;
+  letter-spacing: var(--ui-tracking);
+}
+.anatomyEventLog .sub {
+  min-height: 26px;
+  padding: 3px 8px;
+  font-size: 0.72rem;
+}
+.anatomyEventLog ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  max-height: 124px;
+  overflow: auto;
+}
+.anatomyEventLog li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.anatomyEventLog li code {
+  flex: none;
+  padding: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: calc(0.72rem * var(--code-scale, 1));
+}
+.anatomyEventLog li span {
+  overflow-wrap: anywhere;
+}
+.anatomyPreviewBlock .iphonePreview {
+  margin-top: 2px;
+}
+@media (max-width: 720px) {
+  .propInspector {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* =====================================================================
+   Component anatomy: unified property inspector, right-side preview,
+   screen code directly below the iPhone preview
+   ===================================================================== */
+.anatomyToolbar {
+  gap: 10px;
+  padding: 12px 14px;
+}
+.anatomyToolbar > input[type="search"] {
+  width: 100%;
+}
+.anatomyWorkbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(330px, 0.96fr);
+  align-items: start;
+  overflow: hidden;
+  padding: 0;
+}
+.anatomyLeft {
+  min-width: 0;
+  gap: 14px;
+  padding: 20px;
+}
+.anatomyRight {
+  min-width: 0;
+  gap: 14px;
+  padding: 20px;
+  border-left: 1px solid var(--border);
+  background:
+    radial-gradient(580px 300px at 100% 0%, #6d4ed41f, transparent 72%),
+    var(--panel);
+}
+.anatomyComponentHead {
+  display: grid;
+  gap: 7px;
+}
+.anatomyComponentHead p {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.anatomySelectedCard {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background:
+    linear-gradient(150deg, #6d4ed41a, transparent 65%),
+    var(--field);
+}
+.anatomySelectedHead {
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.anatomySelectedHead h3 {
+  margin: 0;
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: calc(0.98rem * var(--code-scale, 1));
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.25;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+.anatomySelectedHead h3 .inlineCode {
+  font-size: inherit;
+}
+.anatomyTypePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 3px 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.66rem;
+  line-height: 1.3;
+}
+.anatomyTypePill code {
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: calc(0.66rem * var(--code-scale, 1));
+  overflow-wrap: anywhere;
+}
+.anatomySelectedCard p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+.anatomyInspector {
+  gap: 10px;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--field);
+}
+.anatomyInspectorHead {
+  align-items: flex-start;
+  gap: 8px;
+}
+.anatomyInspectorHead strong {
+  display: block;
+  color: var(--fg);
+  font-family: var(--font-pixel);
+  font-size: calc(0.98rem * var(--ui-size-scale, 1));
+  font-weight: 400;
+  letter-spacing: var(--ui-tracking);
+  line-height: 1.2;
+}
+.anatomyInspectorHead small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+.anatomyInspectorHead .sub {
+  min-height: 32px;
+  padding: 6px 10px;
+  font-size: 0.76rem;
+}
+.propInspector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.propInspectorRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+  align-content: start;
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  transition:
+    border-color 0.14s ease,
+    box-shadow 0.14s ease;
+}
+.propInspectorRow:hover {
+  border-color: #6d4ed488;
+}
+.propInspectorRow.selected {
+  border-color: #6d4ed4;
+  box-shadow: 0 0 0 1px #6d4ed433;
+}
+.propInspectorRow.passive {
+  opacity: 0.92;
+}
+.propInspectorTitle {
+  display: grid;
+  gap: 3px;
+  justify-items: start;
+  align-items: start;
+  min-width: 0;
+  text-align: left;
+}
+.propInspectorName {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font-size: inherit;
+  line-height: 1.25;
+  text-align: left;
+}
+.propInspectorName:hover {
+  color: var(--accent);
+}
+.propInspectorName .inlineCode {
+  font-size: calc(0.8rem * var(--code-scale, 1));
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.propInspectorTitle small {
+  min-width: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: calc(0.63rem * var(--code-scale, 1));
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.propInspectorControl {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  width: 100%;
+}
+.propInspectorControl select,
+.propInspectorControl input[type="text"],
+.propInspectorControl input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--field);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: calc(0.72rem * var(--code-scale, 1));
+  letter-spacing: 0;
+}
+.propInspectorControl input[type="number"] {
+  appearance: auto;
+}
+.propInspectorControl input[type="color"] {
+  flex: none;
+  width: 34px;
+  height: 32px;
+  padding: 2px;
+  cursor: pointer;
+}
+.propColorControl {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.propColorControl input[type="text"] {
+  flex: 1;
+}
+.propPassiveText {
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+.anatomyRight .anatomyPreviewBlock {
+  gap: 10px;
+}
+.anatomyRight .anatomyPreviewHead {
+  margin-top: 0;
+  align-items: center;
+}
+.anatomyRight .anatomyPreviewBlock .iphonePreview {
+  margin-top: 0;
+}
+.anatomyCodeBlock {
+  gap: 8px;
+  min-width: 0;
+}
+.anatomyCodeBlock .code {
+  margin: 0;
+}
+.anatomyCodeBlock .code pre {
+  max-height: 320px;
+  overflow: auto;
+}
+.anatomyNote {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+.anatomyRight .anatomyEventLog {
+  margin: 0;
+}
+.anatomyLinks {
+  align-items: center;
+  gap: 6px 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+.anatomyLinks > small {
+  color: var(--muted);
+  font-family: var(--font-pixel);
+  font-size: calc(0.7rem * var(--ui-size-tight, 1));
+  letter-spacing: calc(0.05em + var(--ui-tracking));
+  text-transform: uppercase;
+}
+@media (max-width: 1320px) {
+  .anatomyLeft .propInspector {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 980px) {
+  .anatomyWorkbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .anatomyRight {
+    order: -1;
+    border-left: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 18px;
+    background: var(--panel);
+  }
+  .anatomyLeft {
+    padding: 18px;
+  }
+  .anatomyLeft .propInspector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .anatomyLeft,
+  .anatomyRight {
+    padding: 14px;
+  }
+  .anatomyLeft .propInspector {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .anatomyInspectorHead .sub {
+    flex: 1 1 auto;
+  }
+  .anatomyToolbar {
+    padding: 10px 12px;
+  }
+}
+
+/* Clickable property inspector cards */
+.propInspectorRow {
+  cursor: pointer;
+}
+.propInspectorRow.selected {
+  border-color: var(--accent);
+  background:
+    linear-gradient(90deg, #6d4ed41f, transparent 75%),
+    var(--panel);
+  box-shadow: 0 0 0 1px #6d4ed433;
+}
+.propInspectorRow.selected .propInspectorName {
+  color: var(--accent);
+}
+.propInspectorRow .propInspectorControl {
+  cursor: default;
+}
+.anatomyCodeBlock .code pre {
+  max-height: 360px;
+}
+
+.previewPressable {
+  background:transparent;
+  color:inherit;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:36px;
+  border:0;
+}
+.previewPressable:hover {background:#6673aa12}

@@ -1,0 +1,429 @@
+.lessonMotionWrap {
+  background: #10111b;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  --fg: #f3f3fa;
+  --muted: #a6a8c0;
+  --border: #2d3047;
+  --field: #171a2c;
+  --accent: #ad99ff;
+}
+.lessonMotionFull {
+  width: 100%;
+  margin-top: 4px;
+}
+.lessonMotionFull .lessonAnimationSvg {
+  width: 100%;
+  max-height: none;
+}
+.lessonMotionFull .lessonAnimation {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.lessonAnimation {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lessonAnimationSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 330;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.lessonAnimation:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 14px;
+}
+
+.lessonMotionProgress {
+  height: 3px;
+  background: #1b1f3a;
+  overflow: hidden;
+}
+
+.lessonMotionProgress > div {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #6f56d8, var(--accent), #60e0b8);
+  animation-name: motionProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes motionProgress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.motionSpeed {
+  height: 34px;
+  min-height: 34px;
+  padding: 0 26px 0 9px;
+  font-size: 0.8rem;
+  border-radius: 8px;
+}
+
+.lessonMotionCaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 10px 14px 12px;
+  background: #10111b;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.lessonMotionCaption strong {
+  color: var(--accent);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.lessonMotionCaption span {
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.lessonMotionCaption small {
+  margin-left: auto;
+}
+.lessonMotionTranscript {
+  background: #10111b;
+  border-top: 1px solid var(--border);
+  padding: 10px 14px 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.lessonMotionTranscript summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--fg);
+}
+.lessonMotionTranscript ol {
+  margin: 10px 0 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 5px;
+  line-height: 1.55;
+}
+.lessonMotionTranscript li[aria-current="step"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+.lessonAnimationSvg {
+  cursor: pointer;
+}
+
+.motionArrowDot {
+  filter: drop-shadow(0 0 5px currentColor);
+}
+
+.motionScan {
+  animation: motionScan 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes motionScan {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(480px);
+  }
+}
+
+.motionPacket {
+  animation: motionPacket 1.7s ease-in-out infinite;
+}
+
+.motionPacketDelay {
+  animation-delay: 0.45s;
+}
+
+@keyframes motionPacket {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(310px);
+    opacity: 0;
+  }
+}
+
+.motionSpinner {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: motionSpin 0.9s linear infinite;
+}
+
+@keyframes motionSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lessonMotionControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #10111b;
+  border-top: 1px solid var(--border);
+}
+
+.lessonMotionControls .icon {
+  width: 34px;
+  height: 34px;
+}
+
+.lessonMotionControls .sub {
+  padding: 8px 12px;
+  min-height: 34px;
+}
+
+.lessonMotionSteps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lessonMotionDots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lessonMotionDots button {
+  width: 8px;
+  height: 8px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--border);
+  transition:
+    width 0.2s ease,
+    background 0.2s ease;
+}
+
+.lessonMotionDots button.selected {
+  width: 20px;
+  border-radius: 6px;
+  background: var(--accent);
+}
+
+.motionArrowDot {
+  animation: motionArrow 1.8s ease-in-out infinite;
+}
+
+@keyframes motionArrow {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(var(--travel, 0px));
+    opacity: 0;
+  }
+}
+
+.motionScene {
+  animation: motionIn 0.42s ease both;
+}
+
+@keyframes motionIn {
+  from {
+    opacity: 0.25;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.motionChip {
+  animation: motionChipIn 0.42s ease both;
+}
+
+@keyframes motionChipIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.motionTile {
+  transition:
+    x 0.55s ease,
+    y 0.55s ease,
+    width 0.55s ease,
+    height 0.55s ease,
+    rx 0.55s ease,
+    opacity 0.55s ease,
+    fill 0.35s ease,
+    stroke 0.35s ease;
+}
+
+.motionRadius {
+  transition: rx 0.6s ease;
+}
+
+.motionBar {
+  transition: width 0.45s ease;
+}
+
+.motionRow {
+  transition:
+    fill 0.35s ease,
+    stroke 0.35s ease;
+}
+
+.motionFloat {
+  transition:
+    transform 0.5s ease,
+    opacity 0.4s ease;
+}
+
+.motionOffset {
+  transition: y 0.5s ease;
+}
+
+.motionCaret {
+  animation: motionCaret 1s steps(1) infinite;
+}
+
+@keyframes motionCaret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.motionPress {
+  animation: motionPress 0.55s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes motionPress {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.motionRipple {
+  animation: motionRipple 0.8s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes motionRipple {
+  from {
+    transform: scale(0.5);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.motionPulse {
+  animation: motionPulse 1.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes motionPulse {
+  50% {
+    transform: scale(1.7);
+    opacity: 0.4;
+  }
+}
+
+.motionStateOn {
+  animation: motionStateOn 0.55s ease;
+}
+
+@keyframes motionStateOn {
+  0% {
+    transform: scale(0.98);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lessonAnimation *,
+  .lessonAnimation *::before,
+  .lessonAnimation *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .lessonMotionProgress {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .lessonMotionFull .lessonAnimation {
+    min-width: 0;
+    width: 100%;
+  }
+  .lessonMotionWrap {
+    overflow-x: hidden;
+  }
+  .lessonMotionControls {
+    padding: 8px 10px;
+  }
+  .lessonMotionSteps {
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+  }
+}

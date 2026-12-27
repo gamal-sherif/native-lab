@@ -1,0 +1,535 @@
+.learningHub {
+  --learn-accent: var(--accent);
+  min-width: 0;
+}
+.learningHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr);
+  gap: 24px;
+  padding: clamp(20px, 3vw, 36px);
+  align-items: center;
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--accent) 12%, var(--panel)),
+    var(--panel) 62%
+  );
+  border: 1px solid var(--border);
+}
+.learningHeroContent {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+.learningHero h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
+}
+.learningHero p,
+.learningMuted {
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 0;
+}
+.learningHeroMetrics {
+  display: grid;
+  gap: 8px;
+}
+.learningHeroMetrics > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.learningHeroMetrics strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.65rem;
+  min-width: 64px;
+  color: var(--fg);
+}
+.learningHeroMetrics strong small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.learningHeroMetrics span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.learningNav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+.learningNav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+.learningNav a.active,
+.learningNav a:hover {
+  background: var(--active);
+  color: var(--accent);
+}
+.learningColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(250px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.learningPanel {
+  padding: clamp(16px, 2.2vw, 25px);
+  min-width: 0;
+  gap: 16px;
+}
+.learningPanel h2 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+.learningHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.learningHead > small,
+.learningHead > span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.skillMap {
+  display: grid;
+  gap: 5px;
+}
+.skillRow {
+  display: grid;
+  grid-template-columns: minmax(106px, 1.2fr) minmax(65px, 1fr) 42px;
+  align-items: center;
+  text-align: start;
+  column-gap: 9px;
+  row-gap: 3px;
+  padding: 8px 10px;
+  min-height: 52px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--fg);
+  background: transparent;
+  width: 100%;
+}
+.skillRow:hover,
+.skillRow.active {
+  background: var(--hover);
+  border-color: var(--border);
+}
+.skillRow > span:first-child {
+  font-weight: 580;
+  font-size: 0.87rem;
+  overflow-wrap: anywhere;
+}
+.skillRow small {
+  grid-column: 1/-1;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.skillRow strong {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.skillMeter {
+  height: 8px;
+  border-radius: 20px;
+  background: var(--hover);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.skillMeter i {
+  display: block;
+  height: 100%;
+  border-radius: 20px;
+  background: var(--accent);
+  min-width: 0;
+  transition: width 0.2s;
+}
+.learningReview {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+}
+.learningReview:last-of-type {
+  border-bottom: 0;
+}
+.learningReview div {
+  flex: 1;
+  min-width: 0;
+}
+.learningReview strong,
+.evidenceRow strong {
+  font-size: 0.92rem;
+  display: block;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.learningReview small,
+.evidenceRow small {
+  display: block;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: 0.78rem;
+  margin-top: 3px;
+}
+.learningReview > span {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.learningFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+}
+.learningFilters label {
+  flex: 1 1 170px;
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  font-size: 0.87rem;
+}
+.learningFilters select {
+  max-width: 100%;
+  min-height: 42px;
+  width: 100%;
+}
+.learningFilters > button {
+  min-height: 42px;
+}
+.learningEvidenceList {
+  display: grid;
+}
+.evidenceRow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 2fr) minmax(82px, 1fr) auto;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.evidenceRow:last-child {
+  border: 0;
+}
+.evidenceRow a {
+  min-width: 0;
+}
+.learningTopic {
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.revisionProgress {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+.revisionProgress progress {
+  width: 100%;
+}
+.learningHub progress {
+  accent-color: var(--accent);
+  height: 9px;
+}
+.revisionQuestion {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.revisionChoices,
+.interviewRatings {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+.revisionChoice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  min-height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  line-height: 1.5;
+}
+.revisionChoice:focus-within,
+.ratingCell:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.revisionChoice.selected,
+.ratingCell.selected {
+  border-color: var(--accent);
+  background: var(--active);
+}
+.revisionChoice input,
+.ratingCell input,
+.planItem input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--accent);
+}
+.answerIndex {
+  color: var(--muted);
+  font-weight: 600;
+}
+.revisionChoice.good,
+.revisionFeedback.good {
+  border-color: #298a65;
+  background: color-mix(in srgb, #298a65 12%, var(--panel));
+}
+.revisionChoice.bad,
+.revisionFeedback.bad {
+  border-color: #c45f64;
+  background: color-mix(in srgb, #c45f64 10%, var(--panel));
+}
+.revisionFeedback {
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  line-height: 1.6;
+}
+.revisionFeedback p {
+  margin: 7px 0;
+}
+.learningResult {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  text-align: center;
+}
+.learningResult > svg {
+  color: var(--accent);
+}
+.interviewPrompt {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--hover);
+  padding: 16px;
+}
+.interviewPrompt svg {
+  flex: none;
+  color: var(--accent);
+}
+.interviewPrompt h3 {
+  line-height: 1.65;
+  margin: 0;
+}
+.interviewReference {
+  padding: 16px;
+  border: 1px solid var(--border);
+  background: var(--hover);
+  border-radius: 12px;
+}
+.interviewReference ul {
+  padding-inline-start: 20px;
+  line-height: 1.65;
+}
+.interviewRatings legend {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+.interviewRatings {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ratingCell {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.planSummary {
+  background: var(--hover);
+  border-radius: 12px;
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+}
+.planSummary > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.planSummary small {
+  color: var(--muted);
+}
+.planSummary progress {
+  width: 100%;
+}
+.weeklyPlan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.planDay {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: grid;
+  align-content: start;
+  gap: 9px;
+}
+.planDay.today {
+  border-color: var(--accent);
+}
+.planDay h3 {
+  margin: 0;
+  font-size: 0.96rem;
+}
+.planDay > p {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+.planItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+}
+.planItem > label {
+  min-width: 32px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.planItem > div {
+  min-width: 0;
+}
+.planItem a {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.planItem a svg {
+  vertical-align: middle;
+}
+.planItem small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.planItem.checked a {
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+.learningHub[dir="rtl"] .skillMeter i {
+  margin-inline-end: auto;
+}
+.learningHub[dir="rtl"] svg.lucide-chevron-right {
+  transform: scaleX(-1);
+}
+.srOnly {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .learningColumns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 580px) {
+  .learningHero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .learningHeroMetrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .learningHeroMetrics > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 10px;
+  }
+  .learningHeroMetrics strong {
+    min-width: 0;
+    font-size: 1.35rem;
+  }
+  .learningHeroMetrics span {
+    font-size: 0.75rem;
+  }
+  .learningNav a {
+    flex: 1 1 44%;
+    justify-content: flex-start;
+    font-size: 0.83rem;
+    padding: 9px;
+  }
+  .weeklyPlan,
+  .interviewRatings {
+    grid-template-columns: 1fr;
+  }
+  .evidenceRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .evidenceRow > div {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .evidenceRow > .sub {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .skillRow {
+    padding-inline: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skillMeter i {
+    transition: none;
+  }
+}
+
+.learningHub .learningNav a {
+  width: auto;
+  white-space: normal;
+  margin: 0;
+}

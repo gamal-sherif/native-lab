@@ -1,0 +1,653 @@
+export type Prop = {
+  name: string;
+  type: string;
+  fallback: string;
+  detail: string;
+  values?: string[];
+  native?: boolean;
+};
+export type Reference = {
+  name: string;
+  lesson: number;
+  purpose: string;
+  ar: string;
+  props: Prop[];
+};
+function prop(
+  name: string,
+  type: string,
+  fallback: string,
+  detail: string,
+  values?: string[],
+  native = false,
+): Prop {
+  return { name, type, fallback, detail, values, native };
+}
+const style = prop(
+  "style",
+  "StyleProp",
+  "unset",
+  "Controls layout and appearance. Style arrays are applied in order.",
+);
+const press = prop(
+  "onPress",
+  "(event) => void",
+  "unset",
+  "Callback invoked on a successful press. Pass a function, rather than its result.",
+);
+const disabled = prop(
+  "disabled",
+  "boolean",
+  "false",
+  "Prevents the control from handling a press.",
+  ["false", "true"],
+);
+const label = prop(
+  "accessibilityLabel",
+  "string",
+  "derived",
+  "Provides the spoken label for assistive technologies.",
+  undefined,
+  true,
+);
+export const references: Reference[] = [
+  {
+    name: "View",
+    lesson: 12,
+    purpose: "Groups children and controls their layout.",
+    ar: "حاوية لترتيب العناصر داخل الشاشة.",
+    props: [
+      style,
+      prop(
+        "flexDirection",
+        "row | column | row-reverse | column-reverse",
+        "column",
+        "Selects the main axis for its children.",
+        ["column", "row", "row-reverse", "column-reverse"],
+      ),
+      prop(
+        "justifyContent",
+        "alignment",
+        "flex-start",
+        "Distributes children along the main axis.",
+        ["flex-start", "center", "space-between", "flex-end"],
+      ),
+      prop(
+        "alignItems",
+        "alignment",
+        "stretch",
+        "Positions children across the cross axis.",
+        ["stretch", "center", "flex-start", "flex-end"],
+      ),
+      prop(
+        "onLayout",
+        "(event) => void",
+        "unset",
+        "Receives measured layout after it changes.",
+        undefined,
+        true,
+      ),
+      label,
+    ],
+  },
+  {
+    name: "Text",
+    lesson: 12,
+    purpose: "Renders text and nested text spans.",
+    ar: "يعرض النصوص ويمكن تنسيق حجمها ولونها.",
+    props: [
+      style,
+      prop(
+        "fontSize",
+        "number (style)",
+        "platform default",
+        "Sets the size of text in logical units.",
+        ["14", "20", "30"],
+      ),
+      prop(
+        "numberOfLines",
+        "number",
+        "0 (unlimited)",
+        "Limits the visible lines and truncates overflowing content.",
+        ["0", "1", "2"],
+      ),
+      prop("selectable", "boolean", "false", "Allows selecting text.", [
+        "false",
+        "true",
+      ]),
+      prop(
+        "ellipsizeMode",
+        "head | middle | tail | clip",
+        "tail",
+        "Controls the location of truncation.",
+        undefined,
+        true,
+      ),
+      label,
+    ],
+  },
+  {
+    name: "TextInput",
+    lesson: 13,
+    purpose: "Accepts and edits user text.",
+    ar: "حقل إدخال يتصل بالحالة من خلال value وonChangeText.",
+    props: [
+      prop(
+        "placeholder",
+        "string",
+        "unset",
+        "Hint shown while the input is empty.",
+        ["Email address", "Your name", "Search"],
+      ),
+      prop(
+        "value",
+        "string",
+        "unset",
+        "Controlled text value. Connect it to state.",
+      ),
+      prop(
+        "onChangeText",
+        "(text) => void",
+        "unset",
+        "Called with the new text.",
+      ),
+      prop(
+        "maxLength",
+        "number",
+        "unset",
+        "Limits the number of characters accepted.",
+        ["4", "12", "30"],
+      ),
+      prop(
+        "secureTextEntry",
+        "boolean",
+        "false",
+        "Obscures text such as a password.",
+        ["false", "true"],
+      ),
+      prop(
+        "editable",
+        "boolean",
+        "true",
+        "Controls whether editing is allowed.",
+        ["true", "false"],
+      ),
+      prop(
+        "keyboardType",
+        "string",
+        "default",
+        "Requests a platform keyboard layout.",
+        ["default", "email-address", "numeric"],
+        true,
+      ),
+      prop(
+        "multiline",
+        "boolean",
+        "false",
+        "Allows entering text on multiple lines.",
+        ["false", "true"],
+      ),
+      style,
+      label,
+    ],
+  },
+  {
+    name: "Pressable",
+    lesson: 14,
+    purpose: "A flexible touch target for custom interactive UI.",
+    ar: "عنصر تفاعلي مخصص للضغط.",
+    props: [
+      press,
+      disabled,
+      prop(
+        "onLongPress",
+        "(event) => void",
+        "unset",
+        "Invoked after a sufficiently long press.",
+        undefined,
+        true,
+      ),
+      prop(
+        "hitSlop",
+        "number | Insets",
+        "unset",
+        "Extends the touch target beyond visual bounds.",
+        undefined,
+        true,
+      ),
+      style,
+      label,
+    ],
+  },
+  {
+    name: "Button",
+    lesson: 14,
+    purpose: "A platform-styled button that triggers one action.",
+    ar: "زر جاهز لتنفيذ إجراء واحد.",
+    props: [
+      prop("title", "string", "required", "Text shown on the button.", [
+        "Continue",
+        "Save",
+        "Retry",
+      ]),
+      press,
+      disabled,
+      prop(
+        "color",
+        "string",
+        "platform default",
+        "Sets button tint; appearance varies by platform.",
+        ["#6844d8", "#087f73", "#c04565"],
+        true,
+      ),
+      label,
+    ],
+  },
+  {
+    name: "FlatList",
+    lesson: 15,
+    purpose: "Renders a virtualized list from array-like data.",
+    ar: "يعرض قائمة من البيانات بكفاءة على الجهاز.",
+    props: [
+      prop("data", "ArrayLike<T>", "required", "Rows to render."),
+      prop(
+        "renderItem",
+        "({item,index}) => element",
+        "required",
+        "Defines the UI for each row.",
+      ),
+      prop(
+        "keyExtractor",
+        "(item,index) => string",
+        "default key extractor",
+        "Returns a stable ID for each item.",
+      ),
+      prop(
+        "horizontal",
+        "boolean",
+        "false",
+        "Switches the scroll and layout axis.",
+        ["false", "true"],
+      ),
+      prop(
+        "numColumns",
+        "number",
+        "1",
+        "Displays multiple columns in a vertical list.",
+        ["1", "2", "3"],
+      ),
+      prop(
+        "ListEmptyComponent",
+        "component | element",
+        "unset",
+        "Appears when data is empty.",
+        ["visible", "empty"],
+      ),
+      prop(
+        "onEndReached",
+        "(info) => void",
+        "unset",
+        "Signals that the list is nearing its end.",
+        undefined,
+        true,
+      ),
+      style,
+    ],
+  },
+  {
+    name: "ScrollView",
+    lesson: 15,
+    purpose: "A scrollable container that mounts its children together.",
+    ar: "حاوية قابلة للتمرير للمحتوى المحدود.",
+    props: [
+      prop(
+        "horizontal",
+        "boolean",
+        "false",
+        "Scrolls horizontally instead of vertically.",
+        ["false", "true"],
+      ),
+      prop(
+        "showsVerticalScrollIndicator",
+        "boolean",
+        "true",
+        "Controls visibility of the vertical scroll indicator.",
+        ["true", "false"],
+        true,
+      ),
+      prop(
+        "contentContainerStyle",
+        "StyleProp<ViewStyle>",
+        "unset",
+        "Applies layout to the inner content container.",
+      ),
+      prop("scrollEnabled", "boolean", "true", "Allows touch scrolling.", [
+        "true",
+        "false",
+      ]),
+      style,
+    ],
+  },
+  {
+    name: "Image",
+    lesson: 12,
+    purpose: "Displays a local or remote image.",
+    ar: "لعرض الصور المحلية أو البعيدة.",
+    props: [
+      prop(
+        "source",
+        "ImageSourcePropType",
+        "unset",
+        "Identifies the image asset or URI.",
+      ),
+      prop(
+        "resizeMode",
+        "cover | contain | stretch | center | repeat",
+        "cover",
+        "Controls fitting within measured bounds.",
+        ["cover", "contain", "stretch", "center"],
+      ),
+      prop(
+        "onLoad",
+        "(event) => void",
+        "unset",
+        "Called after a successful image load.",
+        undefined,
+        true,
+      ),
+      prop(
+        "onError",
+        "(event) => void",
+        "unset",
+        "Handles image load failure.",
+        undefined,
+        true,
+      ),
+      style,
+      label,
+    ],
+  },
+  {
+    name: "Switch",
+    lesson: 10,
+    purpose: "A controlled two-state toggle.",
+    ar: "مفتاح لتبديل قيمة منطقية.",
+    props: [
+      prop(
+        "value",
+        "boolean",
+        "false",
+        "Controlled enabled or disabled state.",
+        ["false", "true"],
+      ),
+      prop(
+        "onValueChange",
+        "(value:boolean) => void",
+        "unset",
+        "Callback when the switch changes.",
+      ),
+      disabled,
+      prop(
+        "trackColor",
+        "{false?:string,true?:string}",
+        "platform default",
+        "Colors the track on each state.",
+        undefined,
+        true,
+      ),
+      label,
+    ],
+  },
+  {
+    name: "ActivityIndicator",
+    lesson: 20,
+    purpose: "Shows that an operation is in progress.",
+    ar: "مؤشر يوضح وجود عملية قيد التحميل.",
+    props: [
+      prop(
+        "animating",
+        "boolean",
+        "true",
+        "Shows or stops the loading indicator.",
+        ["true", "false"],
+      ),
+      prop(
+        "size",
+        "small | large | number",
+        "small",
+        "Changes the indicator size. Numeric sizing is platform dependent.",
+        ["small", "large"],
+      ),
+      prop("color", "string", "platform default", "Sets the tint.", [
+        "#6844d8",
+        "#087f73",
+        "#c04565",
+      ]),
+      style,
+    ],
+  },
+  {
+    name: "Modal",
+    lesson: 20,
+    purpose: "Presents content over the current screen.",
+    ar: "يعرض محتوى فوق الشاشة الحالية.",
+    props: [
+      prop(
+        "visible",
+        "boolean",
+        "true",
+        "Controls whether the modal is displayed.",
+        ["true", "false"],
+      ),
+      prop(
+        "transparent",
+        "boolean",
+        "false",
+        "Makes the modal background transparent.",
+        ["false", "true"],
+      ),
+      prop(
+        "animationType",
+        "none | slide | fade",
+        "none",
+        "Specifies the transition.",
+        ["none", "slide", "fade"],
+        true,
+      ),
+      prop(
+        "onRequestClose",
+        "() => void",
+        "platform dependent",
+        "Handle the system back request on Android.",
+        undefined,
+        true,
+      ),
+    ],
+  },
+  {
+    name: "SafeAreaView",
+    lesson: 17,
+    purpose:
+      "Represents the safe content region around system insets. Prefer a maintained safe-area solution in new apps.",
+    ar: "منطقة آمنة لتجنب تداخل المحتوى مع واجهة النظام.",
+    props: [
+      style,
+      prop(
+        "insets (concept)",
+        "top/right/bottom/left",
+        "device dependent",
+        "Actual inset measurement depends on the device and safe area implementation.",
+        undefined,
+        true,
+      ),
+    ],
+  },
+  {
+    name: "KeyboardAvoidingView",
+    lesson: 13,
+    purpose: "Adjusts content when the software keyboard appears.",
+    ar: "يساعد على إبقاء الحقول ظاهرة عند فتح لوحة المفاتيح.",
+    props: [
+      prop(
+        "behavior",
+        "height | position | padding",
+        "unset",
+        "Selects the strategy for avoiding the keyboard.",
+        ["height", "position", "padding"],
+        true,
+      ),
+      prop("enabled", "boolean", "true", "Toggles keyboard avoidance.", [
+        "true",
+        "false",
+      ]),
+      prop(
+        "keyboardVerticalOffset",
+        "number",
+        "0",
+        "Offsets the view from the top of the screen.",
+        undefined,
+        true,
+      ),
+      style,
+    ],
+  },
+  {
+    name: "SectionList",
+    lesson: 15,
+    purpose: "Displays grouped, virtualized rows with section headers.",
+    ar: "قائمة مقسمة إلى مجموعات بعناوين.",
+    props: [
+      prop(
+        "sections",
+        "Array<Section>",
+        "required",
+        "Each group contains its own data array.",
+      ),
+      prop("renderItem", "function", "required", "Renders an item."),
+      prop(
+        "renderSectionHeader",
+        "function",
+        "unset",
+        "Renders the heading above each section.",
+      ),
+      prop(
+        "stickySectionHeadersEnabled",
+        "boolean",
+        "platform default",
+        "Keeps headers visible during vertical scrolling.",
+        undefined,
+        true,
+      ),
+      prop(
+        "keyExtractor",
+        "function",
+        "default key extractor",
+        "Returns a stable item key.",
+      ),
+    ],
+  },
+  {
+    name: "RefreshControl",
+    lesson: 19,
+    purpose: "Adds pull-to-refresh to a compatible vertical scroll view.",
+    ar: "يضيف سحب الشاشة لتحديث البيانات.",
+    props: [
+      prop("refreshing", "boolean", "required", "Controlled loading flag.", [
+        "true",
+        "false",
+      ]),
+      prop(
+        "onRefresh",
+        "() => void",
+        "unset",
+        "Triggered when the user requests a refresh.",
+        undefined,
+        true,
+      ),
+      prop(
+        "enabled",
+        "boolean (Android)",
+        "true",
+        "Enables refresh on supported platforms.",
+        ["true", "false"],
+        true,
+      ),
+    ],
+  },
+  {
+    name: "TouchableOpacity",
+    lesson: 14,
+    purpose: "Wraps a pressable element with opacity feedback.",
+    ar: "عنصر قابل للضغط يتغير وضوحه أثناء اللمس.",
+    props: [
+      press,
+      disabled,
+      prop("activeOpacity", "number", "0.2", "Opacity applied while touched.", [
+        "0.2",
+        "0.5",
+        "0.8",
+      ]),
+      style,
+      label,
+    ],
+  },
+  {
+    name: "StatusBar",
+    lesson: 17,
+    purpose: "Configures aspects of the system status bar.",
+    ar: "يتحكم في مظهر شريط الحالة حسب النظام.",
+    props: [
+      prop(
+        "barStyle",
+        "default | light-content | dark-content",
+        "default",
+        "Selects icon and text appearance.",
+        ["default", "light-content", "dark-content"],
+        true,
+      ),
+      prop(
+        "hidden",
+        "boolean",
+        "false",
+        "Requests hiding the status bar.",
+        ["true", "false"],
+        true,
+      ),
+      prop(
+        "animated",
+        "boolean",
+        "false",
+        "Requests a transition for supported changes.",
+        undefined,
+        true,
+      ),
+    ],
+  },
+  {
+    name: "VirtualizedList",
+    lesson: 15,
+    purpose: "Low-level list primitive for custom data access.",
+    ar: "أساس للقوائم الكبيرة ذات مصادر بيانات مخصصة.",
+    props: [
+      prop("data", "any", "required", "Data source."),
+      prop("getItem", "(data,index) => item", "required", "Obtains one item."),
+      prop(
+        "getItemCount",
+        "(data) => number",
+        "required",
+        "Returns the item count.",
+      ),
+      prop("renderItem", "function", "required", "Renders one cell."),
+      prop(
+        "initialNumToRender",
+        "number",
+        "10",
+        "Initial number of items to render. Native scheduling differs.",
+        undefined,
+        true,
+      ),
+    ],
+  },
+];
+export const refSlug = (name: string) => name.toLowerCase();
+export const refUrl = (name: string) => "anatomy/" + refSlug(name);

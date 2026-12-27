@@ -1,0 +1,30 @@
+name: Report a bug
+description: Something is broken in a lesson, tool, or local build.
+title: "[Bug] "
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Page or lesson
+      placeholder: "#lesson/m02-l02"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, OS, terminal selection and Native Lab version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the smallest example that triggers the issue. Remove names, credentials, and personal drafts.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true

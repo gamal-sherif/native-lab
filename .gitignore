@@ -1,0 +1,31 @@
+# Local dependencies, builds and generated course material
+node_modules/
+dist/
+exports/
+coverage/
+.vite/
+.cache/
+*.log
+*.tsbuildinfo
+
+# Local environments, profiles and editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+.npmrc
+*.zip
+*.tar.gz
+native-lab-workspace*.json
+
+# Local workspace
+qa/
+private/

@@ -1,0 +1,254 @@
+.tracePlayer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  background: linear-gradient(145deg, #191f39, #101728);
+  border: 1px solid #343f64;
+  border-radius: 18px;
+  padding: clamp(12px, 1.15vw, 19px);
+  color: #e9edff;
+  --panel: #1e2740;
+  --muted: #b9c4e2;
+  --bg: #11182c;
+  --fg: #f3f6ff;
+  --field: #11182c;
+  --accent: #bfb3ff;
+  --border: #394763;
+  --hover: #2d3756;
+  min-width: 0;
+}
+.tracePlayer .traceHeader,
+.traceSamples,
+.traceControl {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.tracePlayer .traceHeader {
+  justify-content: space-between;
+}
+.tracePlayer .traceHeader strong {
+  font-size: 17px;
+}
+.tracePlayer .traceHeader small {
+  color: #b7c5f4;
+  font-size: 13px;
+}
+.traceSamples button.sub {
+  font-size: 13px;
+  padding: 6px 10px;
+  min-height: 34px;
+  flex: 1;
+}
+.tracePlayer :is(button:not(.primary), select) {
+  background: #202940;
+  color: #d4ddfc;
+  border: 1px solid #38476a;
+  border-radius: 10px;
+}
+.tracePlayer button[aria-pressed="true"],
+.tracePlayer button.tracePlay {
+  background: #c1b2ff;
+  color: #161734;
+}
+.tracePlayer button:not(:disabled):hover {
+  filter: brightness(1.16);
+}
+.traceControl {
+  justify-content: center;
+}
+.traceControl button,
+.traceControl select {
+  min-width: 36px;
+  min-height: 38px;
+  padding: 6px 9px;
+  display: grid;
+  place-items: center;
+}
+.traceControl select {
+  width: auto;
+  max-width: 77px;
+  font-size: 14px;
+}
+.traceControl svg {
+  width: 17px;
+  height: 17px;
+}
+.traceControl button:disabled {
+  opacity: 0.48;
+}
+.traceFrame {
+  overflow: auto;
+  border-radius: 14px;
+}
+.traceFrame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.traceFrame[data-zoom="true"] svg {
+  min-width: 620px;
+  width: 145%;
+}
+.tracePlayer input[type="range"],
+.motionScrubber {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  height: 19px;
+  accent-color: #af9aff;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.traceCaption {
+  padding: 12px 14px;
+  background: #0e1528;
+  border-radius: 12px;
+  line-height: 1.6;
+}
+.traceCaption p,
+.tracePlayer li,
+.tracePlayer label {
+  font-size: 14px;
+  color: #cad5ee;
+  margin: 6px 0;
+}
+.tracePlayer code,
+.labSection code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: block;
+  text-align: left;
+  font-size: 14px;
+  color: #83e5cd;
+  padding: 0;
+  background: none;
+}
+.tracePlayer details {
+  padding: 10px 0 0;
+  border-top: 1px solid #303d5b;
+  overflow-wrap: anywhere;
+}
+.tracePlayer summary {
+  cursor: pointer;
+  color: #d6d9ff;
+  font-size: 14px;
+}
+.tracePlayer form {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.tracePlayer textarea {
+  width: 100%;
+  margin-top: 5px;
+  font: 14px monospace;
+  background: #0c1221;
+  color: #d9e0ff;
+}
+.tracePlayer li[aria-current="step"] {
+  color: #80efd5;
+}
+.labSection {
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.labSection h3 {
+  font-size: 1.12rem;
+  line-height: 1.48;
+}
+.labSection .labCode,
+.labSection pre {
+  padding: 14px;
+  background: #0e172a;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.labSection .failure code {
+  color: #ffb69a;
+}
+.labSection summary {
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.5;
+}
+.labSection details {
+  border-block-start: 1px solid var(--border);
+  padding: 14px 0 0;
+}
+.labSection li + li {
+  margin-top: 10px;
+}
+.labSection .labPrompt {
+  padding: 14px;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--active);
+  border-radius: 9px;
+}
+.labSection .labChoice {
+  text-align: start;
+  display: block;
+  white-space: normal;
+  height: auto;
+  padding: 11px;
+}
+.labSection[lang="ar"],
+.tracePlayer[lang="ar"],
+.caseLab[lang="ar"] {
+  font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  line-height: 1.9;
+}
+.labLang {
+  display: flex;
+  gap: 8px;
+  margin-top: 9px;
+}
+.labLang button {
+  min-height: 32px;
+  padding: 4px 12px;
+  font-size: 13px;
+  border-radius: 9px;
+}
+.labLang [aria-pressed="true"] {
+  background: var(--active);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .traceWire {
+    transition: stroke-dashoffset 0.42s ease;
+  }
+  .traceSvg g {
+    transition: opacity 0.34s;
+  }
+  .traceSvg rect {
+    transition:
+      fill 0.35s,
+      stroke 0.35s;
+  }
+}
+@media (max-width: 500px) {
+  .traceControl {
+    gap: 5px;
+  }
+  .traceControl button,
+  .traceControl select {
+    padding: 5px;
+    min-width: 34px;
+  }
+  .traceSamples button.sub {
+    padding: 5px;
+  }
+  .tracePlayer {
+    padding: 12px;
+  }
+  .traceControl svg {
+    width: 16px;
+    height: 16px;
+  }
+}

@@ -1,0 +1,45 @@
+/* Study path: large module artwork */
+.stageCardTop { grid-template-columns: minmax(0, 1fr); }
+.stageCardThumb { order: -1; width: 100%; }
+/* Overview: no stray dots inside the labels */
+.overviewContinueMeta span + span::before { content: none; }
+
+/* Lesson: lesson and lab side by side; the lab stays in view while reading */
+@media (min-width: 1100px) {
+  .split > .bench { position: sticky; top: 76px; align-self: start; max-height: calc(100vh - 92px); overflow-y: auto; }
+}
+.split .lessonArt { width: 100%; }
+
+/* Interactive lab */
+.authoredDemo {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  align-items: start; gap: 16px; border: 1px solid var(--accent); border-radius: 18px;
+}
+.authoredDemo > :is(.authoredDemoHead, .authoredMission, .authoredRealRun) { grid-column: 1 / -1; }
+.authoredDemoHead { gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.authoredDemoHead h3 { font-size: 1.4rem; }
+.authoredDemoHead p { font-size: 1rem; max-width: 70ch; }
+.authoredDemo > div:not(.authoredDemoHead) {
+  min-width: 0; padding: 18px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+}
+.authoredDemo button { min-height: 40px; }
+.authoredDemo :is(pre, code) { font-size: 0.875rem; }
+.authoredDemo pre { overflow-x: auto; }
+
+/* Roadmap: readable key and counts */
+.rm-page [class*="rm-legend"], .rm-page [class*="rm-legend"] *, .rm-page .rm-stats { font-size: 0.875rem; }
+.rm-page .rm-header .rm-statsSub, .rm-page .rm-header .rm-statsSub * { font-size: 0.875rem; }
+
+.lessonCode { display: inline-block; margin-inline-end: 8px; font-family: "JetBrains Mono Variable", monospace; font-size: 0.75rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+/* Motion */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+main > * , .lessonTabPanel { animation: rise 0.25s ease-out; }
+.rm-node { animation: rise 0.3s ease-out; }
+.progress > * { transition: width 0.6s ease-out; }
+.shell :is(.primary, .sub) { transition: transform 0.12s, filter 0.12s, border-color 0.12s; }
+.shell :is(.primary, .sub):active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+.lessonCode::before { content: attr(data-code); }

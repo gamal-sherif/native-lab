@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+exports
+qa
+src/content/v7/source.ts
+package-lock.json
+public/*.svg
+docs/media

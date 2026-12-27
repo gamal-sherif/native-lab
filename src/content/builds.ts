@@ -1,0 +1,222 @@
+type Step = [string, number[], string, string, string, string, string];
+type Build = [string, string, string, string, Step[]];
+const specs: Build[] = [
+  [
+    "login",
+    "Login Screen",
+    "Build a local sign-in flow with a demo nickname and PIN. Use fictional values only.",
+    "تسجيل دخول تجريبي محلي باسم ورمز وهميين.",
+    [
+      [
+        "Capture a nickname",
+        [10, 13],
+        "Bind the input to state and echo a trimmed nickname.",
+        "Type Alex and then clear the input.",
+        "onChangeText={setUser}",
+        "Nickname|setUser|Greeting",
+        "اربط الاسم بالحالة وجرّب كتابة اسم ومسحه.",
+      ],
+      [
+        "Validate both fields",
+        [68, 69],
+        "Require a name and a four-digit demo PIN.",
+        "Try a blank name, letters and then four digits.",
+        "user.trim().length > 0",
+        "Two fields|Validate|Enable sign in",
+        "اكتب اسم ورمز مكوّن من أربع أرقام لتفعيل الزر.",
+      ],
+      [
+        "Show the result",
+        [64, 14],
+        "Compare the PIN with the classroom value locally. This is a UI demo only.",
+        "Try 0000 and then 2468. Check both messages.",
+        'pin === "2468"',
+        "Sign in|Check PIN|Feedback",
+        "جرّب 0000 ثم 2468 وشوف الفرق بين الرسالتين.",
+      ],
+      [
+        "Reset the form",
+        [10, 58],
+        "Replace the form with a welcome screen on success. Clear the form when leaving.",
+        "Sign in with 2468, sign out and check both fields.",
+        'setPin("")',
+        "Welcome|Sign out|Blank form",
+        "بعد الدخول اخرج واتأكد إن الحقلين فاضيين.",
+      ],
+    ],
+  ],
+  [
+    "notes",
+    "Notes App",
+    "Turn short drafts into an editable notebook. Notes stay in memory during this run.",
+    "دفتر لتعديل الملاحظات أثناء التشغيل الحالي.",
+    [
+      [
+        "Write a draft",
+        [13, 66],
+        "Keep a draft in state and show a live character count.",
+        "Type a word and check the count.",
+        "draft.length",
+        "Draft|Count|Characters",
+        "اكتب كلمة وراجع عدد الحروف.",
+      ],
+      [
+        "Save a note",
+        [37, 68],
+        "Give each note a stable ID and prepend it to the list.",
+        "Add two notes and try a blank one.",
+        "...notes",
+        "Save|Prepend|Notebook",
+        "أضف ملاحظتين وجرّب إضافة ملاحظة فارغة.",
+      ],
+      [
+        "Filter the notebook",
+        [32, 5],
+        "Compare normalized titles against a search field.",
+        "Save Book and Code. Search for BOOK.",
+        "query.trim().toLowerCase()",
+        "Search|Filter|Matches",
+        "ابحث عن الملاحظة بحروف كبيرة وصغيرة.",
+      ],
+      [
+        "Edit and delete",
+        [60, 65],
+        "Track the selected ID. Map replaces the edited row and filter removes a deleted one.",
+        "Rename the second note and delete the first.",
+        "setEditing(note.id)",
+        "Select ID|Map or filter|Updated list",
+        "عدّل الملاحظة التانية واحذف الأولى.",
+      ],
+    ],
+  ],
+  [
+    "movies",
+    "Movies App",
+    "Browse a sample film catalog, open details and collect favorites.",
+    "تصفّح أفلام تجريبية واعرض التفاصيل والمفضلة.",
+    [
+      [
+        "Render movie cards",
+        [9, 65],
+        "Map each sample film to a card using its ID.",
+        "Find three different titles and ratings.",
+        "key={movie.id}",
+        "Catalog|Map IDs|Movie cards",
+        "اتأكد من ظهور تلاتة أفلام وتقييماتها.",
+      ],
+      [
+        "Search the catalog",
+        [32, 5],
+        "Match titles without case sensitivity and handle a missing result.",
+        "Search for sky and then xyz.",
+        "movie.title.toLowerCase()",
+        "Query|Match titles|Results",
+        "جرّب البحث عن sky ثم xyz.",
+      ],
+      [
+        "Open a detail view",
+        [76, 64],
+        "Keep the selected ID in state and look up the full entry.",
+        "Open a movie and return to the filtered list.",
+        "setSelected(movie.id)",
+        "Tap card|Find by ID|Details",
+        "افتح فيلم وارجع لنتائج البحث.",
+      ],
+      [
+        "Build a watchlist",
+        [59, 63],
+        "Toggle IDs immutably and optionally display only saved films.",
+        "Save two films, show saved films and remove one.",
+        "favorites.includes(id)",
+        "Save ID|Toggle|Watchlist",
+        "احفظ فيلمين واعرض المفضلة ثم احذف واحد.",
+      ],
+    ],
+  ],
+  [
+    "chat",
+    "Chat App",
+    "Create a conversation with a local scripted assistant. Replies are simulated on this device.",
+    "محادثة محلية بردود محددة مسبقًا.",
+    [
+      [
+        "Design message bubbles",
+        [12, 16],
+        "Align the two speakers on opposite sides of the thread.",
+        "Identify the speaker for each sample bubble.",
+        'item.mine ? "flex-end" : "flex-start"',
+        "Messages|Read author|Bubbles",
+        "ميّز المتحدثين من اتجاه الفقاعات.",
+      ],
+      [
+        "Send a message",
+        [68, 37],
+        "Trim a draft, append a message and clear the composer.",
+        "Send Hello. Try sending spaces only.",
+        'setDraft("")',
+        "Composer|Append|Conversation",
+        "ابعت رسالة وجرّب إرسال مسافات بس.",
+      ],
+      [
+        "Simulate a reply",
+        [6, 57],
+        "Show a pending state while a timer waits. Append the reply through a functional update.",
+        "Send a message and check that your message and the reply both remain.",
+        "setPending(true)",
+        "Send|Wait|Reply",
+        "ابعت رسالة وراجع وجودها مع الرد.",
+      ],
+      [
+        "Clear the transcript",
+        [64, 10],
+        "Disable reset while a response is pending. Otherwise clear the thread and show an empty state.",
+        "Clear the chat and start a new conversation.",
+        "setItems([])",
+        "Clear|Reset state|Empty thread",
+        "امسح المحادثة وابدأ من جديد.",
+      ],
+    ],
+  ],
+];
+export const newProjects = specs.map(([id, name, desc, , steps]) => ({
+  id,
+  name,
+  desc,
+  steps: steps.map(([name, lessons, desc, test], j) => ({
+    id: id + "." + j,
+    name,
+    lessons,
+    desc,
+    test,
+  })),
+}));
+export const newGaps = specs.map((b) => b[4].map((s) => s[4]));
+export const flows = [
+  [
+    "Task input|setTitle|Draft",
+    "Tap Add|Assign ID|New row",
+    "Tap row|Toggle done|Check mark",
+    "Choose filter|Select rows|Visible tasks",
+    "Task list|Serialize|Storage",
+  ],
+  [
+    "City props|WeatherCard|Temperature",
+    "Query|Find city|Forecast",
+    "Search|Await data|Weather card",
+    "Offline|Catch error|Retry action",
+  ],
+  ...specs.map((b) => b[4].map((s) => s[5])),
+];
+export const translations: Record<string, string> = {};
+specs.forEach(([id, , , desc, steps]) => {
+  translations[id] = desc;
+  steps.forEach((s, i) => (translations[id + "." + i + ".desc"] = s[6]));
+});
+export const architecture = [
+  ["TaskInput", "Todo screen", "Task service", "AsyncStorage"],
+  ["CitySearch", "Weather screen", "Forecast service", "Mock JSON"],
+  ["Form", "Validation", "Demo check", "Welcome"],
+  ["Composer", "Notebook", "Note reducer", "Local list"],
+  ["Search", "Results", "Film lookup", "Sample catalog"],
+  ["Composer", "Thread", "Reply timer", "Local script"],
+];
