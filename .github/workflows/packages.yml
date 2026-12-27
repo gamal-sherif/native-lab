@@ -100,9 +100,11 @@ jobs:
           trap 'adb emu kill || true' EXIT
           timeout 300 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 3; done' || { tail -40 "$RUNNER_TEMP/emulator.log"; exit 1; }
           adb shell input keyevent 82
-          adb install exports/NativeLab.apk
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
+          adb install --no-incremental exports/NativeLab.apk
           adb shell am start -W -n io.github.gamal_sherif.nativelab/.MainActivity
-          python packages/android/smoke.py
+          python -u packages/android/smoke.py || { adb shell dumpsys activity activities | tail -70; adb logcat -d -t 250; exit 1; }
   macos:
     if: github.ref == 'refs/heads/main'
     strategy:
@@ -165,12 +167,21 @@ jobs:
         run: |
           cc -std=c11 -Wall -Wextra -Werror -pthread packages/desktop/server.c packages/desktop/server-test.c -o "$RUNNER_TEMP/native-lab-server-test"
           python3 packages/desktop/test-server.py "$RUNNER_TEMP/native-lab-server-test" dist
-      - name: Build Linux packages and verify both
+      - name: Build Linux packages
+        timeout-minutes: 4
+        run: bash -x packages/linux/build.sh
+      - name: Install and test Debian package
+        timeout-minutes: 4
+        env:
+          WEBKIT_DISABLE_DMABUF_RENDERER: '1'
         run: |
-          bash packages/linux/build.sh
-          sudo apt-get install -y ./exports/Native-Lab-*-Linux-amd64.deb
-          xvfb-run -a /usr/bin/native-lab --smoke-test
-          APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a exports/Native-Lab-*-Linux-x86_64.AppImage --smoke-test
+          sudo dpkg -i ./exports/Native-Lab-*-Linux-amd64.deb
+          timeout 165 xvfb-run -a /usr/bin/native-lab --smoke-test
+      - name: Test AppImage
+        timeout-minutes: 4
+        env:
+          WEBKIT_DISABLE_DMABUF_RENDERER: '1'
+        run: APPIMAGE_EXTRACT_AND_RUN=1 timeout 165 xvfb-run -a exports/Native-Lab-*-Linux-x86_64.AppImage --smoke-test
       - uses: actions/upload-artifact@v4
         with:
           name: linux-x64

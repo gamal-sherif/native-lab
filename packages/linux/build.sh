@@ -49,4 +49,4 @@ exec "$HERE/usr/lib/native-lab/native-lab" "$@"
 APP
 chmod +x "$appdir/AppRun"
 # AppImage distribution retains the system WebKitGTK runtime, as documented.
-ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 "${APPIMAGETOOL:?Provide appimagetool}" "$appdir" "exports/Native-Lab-$version-Linux-x86_64.AppImage"
+ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 "${APPIMAGETOOL:?Provide appimagetool}" --no-appstream "$appdir" "exports/Native-Lab-$version-Linux-x86_64.AppImage"

@@ -6,7 +6,7 @@ def adb(*args):
     return subprocess.check_output(["adb", "shell", *args], timeout=25, text=True)
 
 def wait_for(pattern):
-    for attempt in range(14):
+    for attempt in range(26):
         time.sleep(2)
         if "dumped" not in adb("uiautomator", "dump", "/sdcard/lab.xml").lower():
             continue
@@ -22,6 +22,11 @@ def wait_for(pattern):
                     print("Found", text[:80])
                     return [int(i) for i in re.findall(r"\d+", node.get("bounds"))]
         print(labels[:25])
+        if not labels and attempt in (3, 7, 11, 15):
+            print("Waiting for emulator foreground activity")
+            adb("input", "keyevent", "KEYCODE_WAKEUP")
+            adb("wm", "dismiss-keyguard")
+            adb("am", "start", "-W", "-n", "io.github.gamal_sherif.nativelab/.MainActivity")
         if attempt in (3, 7):
             adb("input", "swipe", "500", "1800", "500", "650", "400")
     raise RuntimeError("Missing UI: " + pattern)

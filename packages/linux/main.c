@@ -92,7 +92,7 @@ int main(int argc,char **argv) {
     char *exe=g_file_read_link("/proc/self/exe",NULL);
     if(!exe)return 1;
     char *dir=g_path_get_dirname(exe),*site=g_build_filename(dir,"site",NULL);
-    if(nl_start(site)){alert("Native Lab could not open its local course. Close other instances and try again.");return 1;}
+    if(nl_start(site)){const char *msg="Native Lab could not open its local course. Close other instances and try again.";if(smoke)g_printerr("%s\n",msg);else alert(msg);return 1;}
     g_free(site);g_free(dir);g_free(exe);
     WebKitWebContext *context;
     if(smoke){context=webkit_web_context_new_ephemeral();}
