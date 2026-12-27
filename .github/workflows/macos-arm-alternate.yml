@@ -1,0 +1,95 @@
+name: Alternate Apple Silicon build for 0.1.1
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/macos-arm-alternate.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arm64:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 9b08730d304a2d711bd98440cb5108933e62e255
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: test "$(uname -m)" = arm64
+      - run: npm ci
+      - run: npm run build
+      - run: bash packages/macos/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-arm64-alternate
+          path: exports/Native-Lab-0.1.1-macOS-arm64.dmg
+          if-no-files-found: error
+          retention-days: 7
+  release:
+    needs: arm64
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 9b08730d304a2d711bd98440cb5108933e62e255
+          persist-credentials: false
+      - name: Check the already verified build and source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/52162591425 --jq .head_sha)" = "$(git rev-parse HEAD)"
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/52162591538 --jq .conclusion)" = success
+          gh api repos/$GITHUB_REPOSITORY/actions/runs/52162591425/jobs --jq '.jobs | map(select(.conclusion=="success") | .name) | sort' | tee verified.json
+          jq -e 'index("windows")!=null and index("android")!=null and index("linux")!=null and index("macos (macos-15-intel, x86_64)")!=null' verified.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-x64
+          path: release-files/windows
+          run-id: 52162591425
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: android
+          path: release-files/android
+          run-id: 52162591425
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-x64
+          path: release-files
+          run-id: 52162591425
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-x86_64
+          path: release-files
+          run-id: 52162591425
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-arm64-alternate
+          path: release-files
+      - name: Publish verified downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=v0.1.1
+          sha=$(git rev-parse HEAD)
+          if gh release view "$tag" >/dev/null 2>&1; then
+            test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/tags/$tag --jq .object.sha)" = "$sha"
+            echo "Original release completed; leaving it intact."
+            exit 0
+          fi
+          cd release-files
+          mv windows/NativeLab.exe Native-Lab-0.1.1-Windows-x64.exe
+          mv android/NativeLab.apk Native-Lab-0.1.1-Android.apk
+          test "$(find . -maxdepth 1 -name 'Native-Lab-0.1.1-*' -type f | wc -l)" -eq 6
+          sha256sum Native-Lab-0.1.1-* > SHA256SUMS.txt
+          gh release create "$tag" Native-Lab-0.1.1-* SHA256SUMS.txt --target "$sha" --title 'Native Lab 0.1.1 — macOS and Linux' --notes-file ../docs/release-0.1.1.md --latest
