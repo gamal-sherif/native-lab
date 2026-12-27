@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 — macOS and Linux
+
+- Add macOS Intel and Apple Silicon DMGs using WKWebView.
+- Add Linux x64 DEB and AppImage packages using WebKitGTK.
+- Update Windows and Android binaries with consistent version metadata.
+- Test each distribution on its native runner before publishing.
+
 ## 0.1.0 — Windows and Android
 
 - Start the public app version series at 0.1. Earlier entries follow the original web development numbering. Existing progress and lesson URLs are unchanged.

@@ -1,9 +1,12 @@
 name: Build Native Lab apps
 on:
+  push:
+    branches: [main]
+    paths: [docs/release-0.1.1.md]
   workflow_dispatch:
     inputs:
-      publish_v01:
-        description: Publish the verified 0.1.0 release
+      publish_release:
+        description: Publish the verified release for the version in package.json
         type: boolean
         default: false
 permissions:
@@ -100,9 +103,85 @@ jobs:
           adb install exports/NativeLab.apk
           adb shell am start -W -n io.github.gamal_sherif.nativelab/.MainActivity
           python packages/android/smoke.py
+  macos:
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Verify local server
+        run: |
+          cc -std=c11 -Wall -Wextra -Werror -pthread packages/desktop/server.c packages/desktop/server-test.c -o "$RUNNER_TEMP/native-lab-server-test"
+          python3 packages/desktop/test-server.py "$RUNNER_TEMP/native-lab-server-test" dist
+      - name: Build and launch native macOS app
+        run: |
+          test "$(uname -m)" = "${{ matrix.arch }}"
+          bash packages/macos/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-${{ matrix.arch }}
+          path: exports/Native-Lab-*-macOS-*.dmg
+          if-no-files-found: error
+          retention-days: 7
+  linux:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install Linux desktop build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgtk-3-dev libwebkit2gtk-4.1-dev xvfb xauth
+          curl -fL --retry 3 https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-x86_64.AppImage -o "$RUNNER_TEMP/appimagetool"
+          echo "ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0  $RUNNER_TEMP/appimagetool" | sha256sum -c
+          chmod +x "$RUNNER_TEMP/appimagetool"
+          echo "APPIMAGETOOL=$RUNNER_TEMP/appimagetool" >> "$GITHUB_ENV"
+      - name: Verify local server
+        run: |
+          cc -std=c11 -Wall -Wextra -Werror -pthread packages/desktop/server.c packages/desktop/server-test.c -o "$RUNNER_TEMP/native-lab-server-test"
+          python3 packages/desktop/test-server.py "$RUNNER_TEMP/native-lab-server-test" dist
+      - name: Build Linux packages and verify both
+        run: |
+          bash packages/linux/build.sh
+          sudo apt-get install -y ./exports/Native-Lab-*-Linux-amd64.deb
+          xvfb-run -a /usr/bin/native-lab --smoke-test
+          APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a exports/Native-Lab-*-Linux-x86_64.AppImage --smoke-test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-x64
+          path: |
+            exports/Native-Lab-*-Linux-amd64.deb
+            exports/Native-Lab-*-Linux-x86_64.AppImage
+          if-no-files-found: error
+          retention-days: 7
   release:
-    if: github.ref == 'refs/heads/main' && inputs.publish_v01
-    needs: [windows, android]
+    if: github.ref == 'refs/heads/main' && (inputs.publish_release || (github.event_name == 'push' && contains(github.event.head_commit.message, 'Publish Native Lab v0.1.1')))
+    needs: [windows, android, macos, linux]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -119,17 +198,29 @@ jobs:
         with:
           name: android
           path: release-files/android
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: macos-*
+          path: release-files
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-x64
+          path: release-files
       - name: Publish verified downloads
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(node -p "require('./package.json').version")" = 0.1.0
-          if gh release view v0.1.0 >/dev/null 2>&1; then
+          version=$(node -p "require('./package.json').version")
+          test "$version" = 0.1.1
+          tag="v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
             echo 'Release already exists; refusing to overwrite it.'
             exit 1
           fi
           cd release-files
-          mv windows/NativeLab.exe Native-Lab-0.1-Windows-x64.exe
-          mv android/NativeLab.apk Native-Lab-0.1-Android.apk
-          sha256sum Native-Lab-0.1-* > SHA256SUMS.txt
-          gh release create v0.1.0 Native-Lab-0.1-Windows-x64.exe Native-Lab-0.1-Android.apk SHA256SUMS.txt --target "$GITHUB_SHA" --title 'Native Lab 0.1 — Windows and Android' --notes-file ../docs/release-0.1.md --latest
+          mv windows/NativeLab.exe "Native-Lab-$version-Windows-x64.exe"
+          mv android/NativeLab.apk "Native-Lab-$version-Android.apk"
+          test "$(find . -maxdepth 1 -name "Native-Lab-$version-*" -type f | wc -l)" -eq 6
+          sha256sum Native-Lab-"$version"-* > SHA256SUMS.txt
+          gh release create "$tag" Native-Lab-"$version"-* SHA256SUMS.txt --target "$GITHUB_SHA" --title "Native Lab $version — macOS and Linux" --notes-file ../docs/release-0.1.1.md --latest

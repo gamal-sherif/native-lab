@@ -19,7 +19,7 @@ internal static class Program
         bool smoke = Array.IndexOf(args, "--smoke-test") >= 0;
         ApplicationConfiguration.Initialize();
         using var window = new Form {
-            Text = "Native Lab 0.1", BackColor = Color.FromArgb(12, 16, 29),
+            Text = "Native Lab 0.1.1", BackColor = Color.FromArgb(12, 16, 29),
             StartPosition = FormStartPosition.CenterScreen,
             Size = new Size(1350, 900), MinimumSize = new Size(480, 480),
             Icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath)

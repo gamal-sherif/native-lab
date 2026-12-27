@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://gamal-sherif.github.io/native-lab/"><b>Try the live demo</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/gamal-sherif/native-lab/releases/latest"><b>Download Windows / Android</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/gamal-sherif/native-lab/releases/latest"><b>Download the apps</b></a> &nbsp;·&nbsp;
   <a href="#quick-start"><b>Quick start</b></a> &nbsp;·&nbsp;
   <a href="docs/showcase.md"><b>Product tour</b></a> &nbsp;·&nbsp;
   <a href="docs/architecture.md">Architecture</a> &nbsp;·&nbsp;
@@ -24,9 +24,9 @@ Learn React Native by changing code and watching the result. Start with a JavaSc
   <a href="docs/media/native-lab.mp4">Watch the 23-second video</a> &nbsp;·&nbsp; <a href="docs/showcase.md#walkthrough">Read the walkthrough</a>
 </p>
 
-## Download Native Lab 0.1
+## Download Native Lab 0.1.1
 
-[Windows x64 and Android downloads](https://github.com/gamal-sherif/native-lab/releases/latest) · [Installation and offline use](docs/apps.md)
+[Windows, Android, macOS and Linux downloads](https://github.com/gamal-sherif/native-lab/releases/latest) · [Installation and offline use](docs/apps.md)
 
 ## Quick start
 
