@@ -10,4 +10,4 @@ Native Lab 0.1.1 expands the full offline learning experience to macOS and Linux
 
 [Installation guide](https://github.com/gamal-sherif/native-lab/blob/v0.1.1/docs/apps.md) · [Try the web app](https://gamal-sherif.github.io/native-lab/)
 
-The installed apps bundle all the learning content. Export a workspace backup to move progress between platforms. Actual Expo development requires the normal Expo tooling. The course has not received a full expert review and its certificate is not accredited.
+The installed apps bundle all the learning content for offline access. Export a workspace backup to move progress between platforms. Actual Expo development requires the normal Expo tooling. The course has not received a full expert review and its certificate is not accredited.
