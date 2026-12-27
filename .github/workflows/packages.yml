@@ -1,6 +1,11 @@
 name: Build Native Lab apps
 on:
   workflow_dispatch:
+    inputs:
+      publish_v01:
+        description: Publish the verified 0.1.0 release
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -71,11 +76,23 @@ jobs:
           printf '%s' "$STORE" | base64 -d > "$NATIVE_LAB_KEYSTORE"
           unset STORE
           bash packages/android/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: exports/NativeLab.apk
+          if-no-files-found: error
+          retention-days: 7
       - name: Open the signed APK on Android 15
         run: |
           sudo chgrp "$(id -gn)" /dev/kvm
           sudo chmod g+rw /dev/kvm
-          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n lab -k 'system-images;android-35;google_apis;x86_64' --device pixel_6 --force
+          export ANDROID_USER_HOME="$RUNNER_TEMP/native-lab-android"
+          mkdir -p "$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/native-lab-avds"
+          mkdir -p "$ANDROID_AVD_HOME"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n lab -k 'system-images;android-35;google_apis;x86_64' --device pixel_6 --path "$ANDROID_AVD_HOME/lab.avd" --force <<< no
+          emulator -list-avds
+          emulator -list-avds | grep -Fx lab
           emulator @lab -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -no-metrics > "$RUNNER_TEMP/emulator.log" 2>&1 &
           trap 'adb emu kill || true' EXIT
           timeout 300 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 3; done' || { tail -40 "$RUNNER_TEMP/emulator.log"; exit 1; }
@@ -83,9 +100,36 @@ jobs:
           adb install exports/NativeLab.apk
           adb shell am start -W -n io.github.gamal_sherif.nativelab/.MainActivity
           python packages/android/smoke.py
-      - uses: actions/upload-artifact@v4
+  release:
+    if: github.ref == 'refs/heads/main' && inputs.publish_v01
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-x64
+          path: release-files/windows
+      - uses: actions/download-artifact@v4
         with:
           name: android
-          path: exports/NativeLab.apk
-          if-no-files-found: error
-          retention-days: 7
+          path: release-files/android
+      - name: Publish verified downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(node -p "require('./package.json').version")" = 0.1.0
+          if gh release view v0.1.0 >/dev/null 2>&1; then
+            echo 'Release already exists; refusing to overwrite it.'
+            exit 1
+          fi
+          cd release-files
+          mv windows/NativeLab.exe Native-Lab-0.1-Windows-x64.exe
+          mv android/NativeLab.apk Native-Lab-0.1-Android.apk
+          sha256sum Native-Lab-0.1-* > SHA256SUMS.txt
+          gh release create v0.1.0 Native-Lab-0.1-Windows-x64.exe Native-Lab-0.1-Android.apk SHA256SUMS.txt --target "$GITHUB_SHA" --title 'Native Lab 0.1 — Windows and Android' --notes-file ../docs/release-0.1.md --latest
