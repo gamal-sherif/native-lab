@@ -1,3 +1,4 @@
+import { saveFile } from "../packaged";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowDownToLine,
@@ -217,14 +218,7 @@ function StudioWorkspace({
   function download() {
     try {
       const zip = storeZip(expoSource(project, files));
-      const url = URL.createObjectURL(
-        new Blob([zip], { type: "application/zip" }),
-      );
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "native-lab-" + project.id + "-expo.zip";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      saveFile("native-lab-" + project.id + "-expo.zip", new Blob([zip], { type: "application/zip" }));
       setMessage(
         t(
           "Expo source exported. Run npm install and npm start in the extracted folder.",

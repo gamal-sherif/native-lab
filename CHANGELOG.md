@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0 — Windows and Android
+
+- Start the public app version series at 0.1. Earlier entries follow the original web development numbering. Existing progress and lesson URLs are unchanged.
+- Bundle the course in a portable Windows x64 app and a signed Android APK. Both work offline from the first launch with a compatible web runtime.
+- Support Android file import, export and printing through the system dialogs.
+- Add a manual packaging workflow and platform smoke tests.
+
 ## 20.0.0 — Terminal preferences
 
 - Choose CMD, PowerShell, Bash or Zsh at onboarding and change it in Settings. Workspace backups include this preference.

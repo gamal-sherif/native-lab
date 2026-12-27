@@ -12,7 +12,21 @@ import {
   subscribePwa,
 } from "../pwa";
 
+import { packagedApp } from "../packaged";
+
 export function OfflineStatus() {
+  if (packagedApp) {
+    return (
+      <div className="panel padded stack offlinePanel">
+        <strong>Native Lab 0.1 · Available offline</strong>
+        <small>Lessons are stored in this app. Export a backup before uninstalling or moving to another device.</small>
+      </div>
+    );
+  }
+  return <BrowserOfflineStatus />;
+}
+
+function BrowserOfflineStatus() {
   const snapshot = useSyncExternalStore(
     subscribePwa,
     getPwaSnapshot,

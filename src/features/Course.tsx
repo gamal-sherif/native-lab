@@ -1,3 +1,4 @@
+import { saveFile, printPage } from "../packaged";
 import { TerminalContext } from "../app/TerminalChoice";
 import { Language } from "../locales/Translation";
 import { tr } from "../locales/ui";
@@ -1947,7 +1948,7 @@ export function CertificatePage({
             <button
               className="primary"
               type="button"
-              onClick={() => window.print()}
+              onClick={printPage}
             >
               <Printer /> Print / Save as PDF
             </button>
@@ -1955,16 +1956,7 @@ export function CertificatePage({
               className="sub"
               type="button"
               onClick={() => {
-                const url = URL.createObjectURL(
-                  new Blob([certificateSvg(cert)], {
-                    type: "image/svg+xml",
-                  }),
-                );
-                const link = document.createElement("a");
-                link.href = url;
-                link.download = "native-lab-certificate-" + cert.id + ".svg";
-                link.click();
-                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                saveFile("native-lab-certificate-" + cert.id + ".svg", new Blob([certificateSvg(cert)], { type: "image/svg+xml" }));
               }}
             >
               Download SVG

@@ -20,7 +20,7 @@ git diff --cached --stat
 The staged files should include the source, tests, workflows, README, license, notices and showcase media. Keep backups, credentials, internal planning files, archives, `dist/`, `exports/`, `node_modules/` and `qa/` out of the commit.
 
 ```sh
-git commit -m "Release Native Lab v20"
+git commit -m "Release Native Lab 0.1"
 ```
 
 If you use GitHub CLI and want a public repository, run `gh repo create native-lab --public --source=. --remote=origin --push` instead of creating the empty remote first. Otherwise connect your existing empty repository with the remote command GitHub provides and run `git push -u origin main`.

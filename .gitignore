@@ -29,3 +29,12 @@ native-lab-workspace*.json
 # Local workspace
 qa/
 private/
+
+# Native packaging
+packages/windows/bin/
+packages/windows/obj/
+packages/android/build/
+*.apk
+*.aab
+*.idsig
+*.pfx

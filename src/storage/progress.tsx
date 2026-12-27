@@ -1,3 +1,4 @@
+import { saveFile } from "../packaged";
 import { isTerminal } from "../engines/terminals";
 import { validateLearning, type LearningState } from "../engines/learningState";
 import { validateWorkspace, WORKSPACE_KEY } from "../engines/workspaceFiles";
@@ -808,7 +809,6 @@ export function Backup({
       <button
         className="sub"
         onClick={() => {
-          const a = document.createElement("a");
           let data: WorkspaceBackup;
           try {
             data = makeBackup(value, localStorage);
@@ -824,14 +824,7 @@ export function Backup({
               "Storage is unavailable. Export includes progress and notes only.",
             );
           }
-          a.href = URL.createObjectURL(
-            new Blob([JSON.stringify(data, null, 2)], {
-              type: "application/json",
-            }),
-          );
-          a.download = "native-lab-workspace.json";
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+          saveFile("native-lab-workspace.json", new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
         }}
       >
         Export full workspace backup

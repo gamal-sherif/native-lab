@@ -1,3 +1,5 @@
+import { packagedApp } from "./packaged";
+
 export type PwaPhase =
   | "unsupported"
   | "dev"
@@ -178,7 +180,7 @@ function onControllerChange() {
 }
 
 export async function initPwa() {
-  if (initialized) return;
+  if (initialized || packagedApp) return;
   initialized = true;
   const supported = hasSupport();
   emit({

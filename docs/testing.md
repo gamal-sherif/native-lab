@@ -21,7 +21,7 @@ Run the release command before the browser check to create both `dist/` and the 
 
 Run `npm test -- tests/terminals.test.tsx` to check the first lesson against both simulators, Git workflows, case sensitivity, quiz identifiers and workspace backups. Before release, switch the terminal in Settings, reload and run the example from the lesson in the Developer Lab. Use a separate practice folder for any real shell tests.
 
-## V20 terminal checks
+## Terminal checks
 
 The welcome screen and Settings offer four shell profiles. The browser check changes Bash to Zsh and inspects both simulators. Unit tests cover the Windows profiles, persistence, and the answer keys used by new and active exams. The README’s first snippet passes four of six checks, then the completed solution passes all six.
 
